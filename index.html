@@ -129,6 +129,11 @@ body.lmode header,body.lmode .prog,body.lmode footer{display:none}
 #bloom{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .8s}
 #bloom svg{width:100%;height:100%;display:block}
 body.flowers #bloom{opacity:1}
+#bloom .fl{transform-box:fill-box;transform-origin:center;animation:drift 12s ease-in-out infinite alternate}
+#bloom .sw{transform-box:fill-box;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(-5px) rotate(-14deg)}to{transform:translateY(6px) rotate(16deg)}}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){#bloom .fl,#bloom .sw{animation:none}}
 body.flowers main{padding-bottom:64px}
 header,main,footer,.prog{position:relative;z-index:1}
 body.flowers .top{background:color-mix(in srgb,var(--buff) 78%,transparent)}
@@ -140,8 +145,8 @@ body.flowers footer{background:color-mix(in srgb,var(--buff) 80%,transparent)}
 <body>
 <div id="bloom" aria-hidden="true"></div>
 <header class="band top" style="padding-bottom:0"><div class="in">
-<h1 id="hello">Let's get to know you better</h1>
-<p class="mute" id="sub" style="margin-top:10px">A friendly walk through who you are as a learner and what UPSC really asks of a person, so you can decide with confidence. About 15 minutes; everything you share stays private, in this browser.</p>
+<h1 id="hello">Get to know yourself better</h1>
+<p class="mute" id="sub" style="margin-top:10px">A calm space to understand how you learn, what moves you, and what UPSC truly asks of a person, so the decision becomes clear and fully yours. Nothing here is a test, and everything stays private in your browser.</p>
 <div class="tabs" id="tabs"></div>
 </div></header>
 <div class="prog"><i id="bar" style="width:0"></i></div>
@@ -194,9 +199,9 @@ const pn=new URLSearchParams(location.search).get('name');if(pn&&pn.trim())S.nam
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let tick=null;
 function head(){flowers();
-const nm=S.name.trim();$('hello').textContent=nm?`Hi ${nm}, let's get to know you better`:'Let\'s get to know you better';
+const nm=S.name.trim();$('hello').textContent=nm?`Get to know yourself better, ${nm}`:'Get to know yourself better';
 const cur=S.i>=0&&S.i<Q.length?Q[S.i].s:-1;
-const RSh=nm.toLowerCase()==='reshma';$('sub').textContent=RSh?'You are someone who can achieve whatever you set your heart on. This is a friendly companion to help you know yourself better and see what UPSC really asks of a person, so the choice you make is clear, informed and fully yours. Take your time; everything you share stays private, in this browser.':'A friendly walk through who you are as a learner and what UPSC really asks of a person, so you can decide with confidence. About 15 minutes; everything you share stays private, in this browser.';
+const RSh=nm.toLowerCase()==='reshma';$('sub').textContent=RSh?'You can achieve whatever you set your heart on. Take a quiet moment here to understand yourself a little better: how you learn, what moves you, and what UPSC truly asks of a person. Then the decision becomes clear, and fully yours. Nothing here is a test, and everything stays private in your browser.':'A calm space to understand how you learn, what moves you, and what UPSC truly asks of a person, so the decision becomes clear and fully yours. Nothing here is a test, and everything stays private in your browser.';
 $('sub').hidden=S.i>=0;
 $('tabs').innerHTML=SEC.map((t,k)=>`<span class="${k===cur?'on':S.i>=Q.length||k<cur?'done':''}">${t}</span>`).join('');
 $('bar').style.width=(S.i<0?0:Math.min(100,S.i/Q.length*100))+'%';
@@ -432,17 +437,18 @@ function render(){document.body.classList.remove('lmode');head();const rs=S.name
 if(rs&&location.hash==='#letter')letterView(false);else if(rs&&S.i>=Q.length&&!S.seen)letterView(true);else if(S.i<0)intro();else if(S.i>=Q.length)result();else question()}
 function bloom(){
 const el=document.getElementById('bloom'),W=innerWidth,H=innerHeight;let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
-const C=['#f6c6d4','#e9d3f5','#fbd9bd','#fbeeb0','#cfe6f7','#f8cfe6'],dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
-const fl=(x,y,sz,c,stem)=>{let g=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rnd()*60-30).toFixed(0)})">`;
-if(stem){g+=`<path d="M0 ${sz*.4} q${sz*.15} ${stem/2} 0 ${stem}" stroke="#a9cf9b" stroke-width="1.6" fill="none"/><ellipse cx="${sz*.35}" cy="${sz*.4+stem*.55}" rx="${sz*.32}" ry="${sz*.13}" fill="#bfdcae" transform="rotate(-30 ${sz*.35} ${sz*.4+stem*.55})"/>`}
+const C=['#f490b0','#c39bf0','#f8aa7a','#f3cd4c','#84c2f0','#ee7fa8','#b48cf0','#fbb6c9'],th=document.documentElement.dataset.theme,dark=th==='dark'||th!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches;
+const fl=(x,y,sz,c,stem)=>{const an=`style="animation-duration:${(stem?5+rnd()*4:8+rnd()*8).toFixed(1)}s;animation-delay:-${(rnd()*12).toFixed(1)}s"`;
+let g=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="${stem?'sw':'fl'}" ${an}><g transform="rotate(${(rnd()*60-30).toFixed(0)})">`;
+if(stem){g+=`<path d="M0 ${sz*.4} q${sz*.15} ${stem/2} 0 ${stem}" stroke="#8cc47c" stroke-width="1.7" fill="none"/><ellipse cx="${sz*.35}" cy="${sz*.4+stem*.55}" rx="${sz*.32}" ry="${sz*.13}" fill="#a8d694" transform="rotate(-30 ${sz*.35} ${sz*.4+stem*.55})"/>`}
 for(let k=0;k<5;k++)g+=`<ellipse cx="0" cy="${-sz*.42}" rx="${sz*.27}" ry="${sz*.42}" fill="${c}" transform="rotate(${k*72})"/>`;
-return g+`<circle r="${sz*.2}" fill="#fff3c4"/><circle r="${sz*.09}" fill="#f2c46d"/></g>`};
-let g='';const n=Math.round(W*H/14000);
-for(let i=0;i<n;i++)g+=fl(rnd()*W,rnd()*H*.82,7+rnd()*7,C[i%C.length],0);
-const m=Math.round(W/22);for(let i=0;i<m;i++){const sz=9+rnd()*8,st=10+rnd()*22;g+=fl(i*W/m+rnd()*14,H-st-sz*.4-2,sz,C[(i*3)%C.length],st)}
-el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="opacity:${dark?.35:.85}">${g}</svg>`}
+return g+`<circle r="${sz*.2}" fill="#fff3c4"/><circle r="${sz*.09}" fill="#f2b84d"/></g></g></g>`};
+let g='';const n=Math.round(W*H/13000);
+for(let i=0;i<n;i++)g+=fl(rnd()*W,rnd()*H*.82,7+rnd()*8,C[i%C.length],0);
+const m=Math.round(W/22);for(let i=0;i<m;i++){const sz=9+rnd()*9,st=10+rnd()*24;g+=fl(i*W/m+rnd()*14,H-st-sz*.4-2,sz,C[(i*3)%C.length],st)}
+el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="opacity:${dark?.72:.9}">${g}</svg>`}
 function flowers(){document.body.classList.toggle('flowers',S.name.trim().toLowerCase()==='reshma')}
-addEventListener('hashchange',render);bloom();const bro=new ResizeObserver(bloom);bro.observe(document.documentElement);
+addEventListener('hashchange',render);bloom();let bW=innerWidth,bH=innerHeight,bT;addEventListener('resize',()=>{clearTimeout(bT);bT=setTimeout(()=>{if(Math.abs(innerWidth-bW)>40||Math.abs(innerHeight-bH)>120){bW=innerWidth;bH=innerHeight;bloom()}},250)});
 render();
 }
 </script>
