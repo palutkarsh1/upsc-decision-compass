@@ -130,9 +130,9 @@ body.lmode header,body.lmode .prog,body.lmode footer{display:none}
 #bloom svg{width:100%;height:100%;display:block}
 body.flowers #bloom{opacity:1}
 #bloom .fl{transform-box:fill-box;transform-origin:center;animation:drift 12s ease-in-out infinite alternate}
-#bloom .sw{transform-box:fill-box;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite alternate}
+#bloom .sw{transform-box:fill-box;transform-origin:50% 100%;animation:wind 6s ease-in-out infinite}
 @keyframes drift{from{transform:translateY(-5px) rotate(-14deg)}to{transform:translateY(6px) rotate(16deg)}}
-@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes wind{0%{transform:rotate(-2deg)}18%{transform:rotate(13deg)}28%{transform:rotate(7deg)}38%{transform:rotate(11deg)}55%{transform:rotate(2deg)}70%{transform:rotate(6deg)}100%{transform:rotate(-2deg)}}
 @media(prefers-reduced-motion:reduce){#bloom .fl,#bloom .sw{animation:none}}
 body.flowers main{padding-bottom:64px}
 header,main,footer,.prog{position:relative;z-index:1}
@@ -438,7 +438,7 @@ if(rs&&location.hash==='#letter')letterView(false);else if(rs&&S.i>=Q.length&&!S
 function bloom(){
 const el=document.getElementById('bloom'),W=innerWidth,H=innerHeight;let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
 const C=['#f490b0','#c39bf0','#f8aa7a','#f3cd4c','#84c2f0','#ee7fa8','#b48cf0','#fbb6c9'],th=document.documentElement.dataset.theme,dark=th==='dark'||th!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches;
-const fl=(x,y,sz,c,stem)=>{const an=`style="animation-duration:${(stem?5+rnd()*4:8+rnd()*8).toFixed(1)}s;animation-delay:-${(rnd()*12).toFixed(1)}s"`;
+const fl=(x,y,sz,c,stem)=>{const an=stem?`style="animation-delay:${(-6+x/W*2.2+rnd()*.25).toFixed(2)}s"`:`style="animation-duration:${(8+rnd()*8).toFixed(1)}s;animation-delay:-${(rnd()*12).toFixed(1)}s"`;
 let g=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="${stem?'sw':'fl'}" ${an}><g transform="rotate(${(rnd()*60-30).toFixed(0)})">`;
 if(stem){g+=`<path d="M0 ${sz*.4} q${sz*.15} ${stem/2} 0 ${stem}" stroke="#8cc47c" stroke-width="1.7" fill="none"/><ellipse cx="${sz*.35}" cy="${sz*.4+stem*.55}" rx="${sz*.32}" ry="${sz*.13}" fill="#a8d694" transform="rotate(-30 ${sz*.35} ${sz*.4+stem*.55})"/>`}
 for(let k=0;k<5;k++)g+=`<ellipse cx="0" cy="${-sz*.42}" rx="${sz*.27}" ry="${sz*.42}" fill="${c}" transform="rotate(${k*72})"/>`;
