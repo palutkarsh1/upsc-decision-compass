@@ -120,6 +120,9 @@ body.lmode header,body.lmode .prog,body.lmode footer{display:none}
 .lscreen .bq{animation:bloomin 1.2s .3s cubic-bezier(.2,.8,.3,1.2) both}
 .lscreen .bq.b{animation-name:bloomin2;animation-delay:2.6s}
 .lnext{text-align:center;animation:rise .8s 3.5s ease-out both}
+.open .letter .big:nth-of-type(1){animation-delay:.6s}.open .letter .big:nth-of-type(2){animation-delay:1.2s}.open .letter .big:nth-of-type(3){animation-delay:1.8s}
+.open .bq.b{animation-delay:1.9s}.open .lnext{animation-delay:2.3s}
+.lnext .btn{min-width:200px;font-size:17px}
 @keyframes bloomin{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
 @keyframes bloomin2{from{opacity:0;transform:rotate(160deg) scale(.4)}to{opacity:1;transform:rotate(180deg)}}
 .lnk{font:inherit;color:#c2577a;background:none;border:0;padding:8px 0;min-height:44px;text-decoration:underline;cursor:pointer}
@@ -210,16 +213,12 @@ function swap(fn){const a=$('app');a.classList.add('leave');setTimeout(()=>{fn()
 function go(i){clearInterval(tick);tick=null;S.i=i;save();swap(render)}
 function answered(q){const v=S.a[q.id];if(q.t==='multi')return Array.isArray(v);if(q.t==='write')return v&&v.done;if(q.t==='age')return v&&v.age>=17&&v.age<=50;return v!=null}
 function intro(){
-if(S.name.trim().toLowerCase()==='reshma'){$('app').innerHTML=`<section class="band"><div class="card">
-<h2>Let's think it through together</h2>
-<p>We will walk through a few things side by side: the kind of learner you have always been, what you genuinely enjoy reading about, how you bounce back from setbacks, and what life during UPSC preparation really looks like. There is one small writing exercise, just so you can feel what the exam asks for.</p>
-<p>There are no right or wrong answers here. The more honestly you answer, the more useful the picture at the end. You will see where you are starting from, what the journey would ask of you, and other paths that might call to you, so you can decide with your eyes open.</p>
-<p class="mute sm">Takes about 15 minutes. You can stop anytime and come back; your place is saved.</p>
-<label class="f" for="nm">Your name</label>
-<input type="text" id="nm" maxlength="40" autocomplete="given-name" value="${esc(S.name)}">
-<div class="nav"><span></span><button class="btn pri" id="start">${Object.keys(S.a).length?'Continue where we left off':'Let\'s begin'}</button></div>
-</div></section>`;
-$('nm').addEventListener('input',e=>{S.name=e.target.value;save();head();if(e.target.value.trim().toLowerCase()!=='reshma')intro()});
+if(S.name.trim().toLowerCase()==='reshma'){document.body.classList.add('lmode');$('app').innerHTML=`<section class="lscreen open"><div class="letter">${bq('a')}${bq('b')}
+<h2>For Reshma,</h2>
+<p class="big">You can achieve whatever you set your heart on.</p>
+<p class="big">Take a quiet moment here to understand yourself a little better: how you learn, what moves you, and what UPSC truly asks of a person.</p>
+<p class="big">Then the decision becomes clear, and fully yours.</p>
+</div><div class="lnext"><button class="btn pri" id="start">${Object.keys(S.a).length?'Continue where we left off':'Let\'s begin'}</button></div></section>`;
 $('start').addEventListener('click',()=>{const n=Q.findIndex(q=>!answered(q));go(n<0?Q.length:n)});return}
 $('app').innerHTML=`<section class="band"><div class="card">
 <h2>Before we start</h2>
