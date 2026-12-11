@@ -86,6 +86,14 @@ ul,ol{padding-left:20px;margin:0 0 12px}
 .quote b{font-family:Mukta;font-size:18px}
 .quote p{font-size:16px;margin:6px 0}
 .sub{background:var(--buff)}
+.rec{border:2px solid var(--blue);border-radius:12px;padding:16px 20px;margin:6px 0 18px;background:var(--panel);max-width:860px}
+.rec>span{display:block}.rec>b{display:block;font:700 clamp(20px,2.6vw,26px)/1.25 Mukta,sans-serif;margin:4px 0 6px}
+.rec p{margin:0 0 8px}
+body.flowers .rec{border-color:#c2577a}
+.hrs div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:5px 0}
+.hrs i{display:block;height:14px;border-radius:7px;background:var(--blue)}.hrs i.b{background:var(--mute)}
+.hrs em{font-style:normal;font-weight:600;text-align:right;white-space:nowrap}.hrs span{font-size:15px}
+@media(max-width:600px){.hrs div{grid-template-columns:minmax(0,1fr) 5.8em}.hrs span{grid-column:1/-1}}
 .warn{border-left:4px solid var(--red);padding:8px 14px;background:color-mix(in srgb,var(--red) 8%,var(--panel));border-radius:0 8px 8px 0;margin:12px 0}
 .note{background:var(--green);border:1px solid var(--gline);border-radius:4px;padding:18px 20px 18px 56px;position:relative;background-image:repeating-linear-gradient(transparent 0 31px,var(--gline) 31px 32px);line-height:32px;white-space:pre-wrap;font-size:16px}
 .note::before{content:"";position:absolute;left:40px;top:0;bottom:0;border-left:2px solid var(--red)}
@@ -156,7 +164,7 @@ body.flowers footer{background:color-mix(in srgb,var(--buff) 80%,transparent)}
 <main id="app"></main>
 <script>
 {
-const SEC=['You as a student','Reading','Failure','Writing','Why UPSC','Life setup','Attention and mind'];
+const SEC=['You as a student','Reading','Failure','Writing','Why UPSC','Life setup','Commitment','Mind and wellbeing'];
 const D={
 learn:{n:'Learning method',g:0,b:'6–12 months to rewire',why:'How you have actually studied, and whether it holds a 3-year syllabus'},
 stam:{n:'Self-driven stamina',g:0,b:'1–2 years of proof',why:'Effort sustained with no teacher, deadline or boss checking'},
@@ -165,7 +173,8 @@ read:{n:'Reading appetite',g:0,b:'6–12 months',why:'Choosing dense non-fiction
 why:{n:'Reason for UPSC',g:0,b:'Not built, discovered',why:'Service-driven aspirants cope better with the job and with failure'},
 solo:{n:'Uncertainty and solitude',g:0,b:'Slow: temperament',why:'Years of quiet work with no guaranteed result'},
 write:{n:'Answer writing',g:1,b:'3–6 months of practice',why:'Structured, plain, multi-sided answers in about 7 minutes'},
-base:{n:'Runway and support',g:1,b:'Circumstance',why:'Money, family and time for a 3–5 year journey'}};
+base:{n:'Runway and support',g:1,b:'Circumstance',why:'Money, family and time for a 3–5 year journey'},
+commit:{n:'Commitment for 3 years',g:1,b:'Your choice',why:'Hours, sacrifices and staying power you are ready to give'}};
 const Q=[
 {s:0,id:'study',q:'In school and college, how did you usually prepare for exams?',o:[['Steadily through the term, revising a few times before the exam',{learn:3,stam:2}],['Mostly in the last one or two weeks, and it usually worked',{learn:1,stam:1},'cram'],['Brilliant when a subject grabbed me, far behind when it didn\'t',{learn:2,stam:1},'burst'],['I worked long hours but my marks stayed average',{learn:1,stam:2},'grind']]},
 {s:0,id:'push',q:'Think of your best academic stretch. What made it work?',o:[['A teacher, coaching class or hard deadline kept me going',{stam:0,learn:1},'ext'],['My own plan; nobody was checking',{stam:3}],['Competing with friends or classmates',{stam:2}],['I was genuinely curious about the subject',{stam:2,read:1}]]},
@@ -189,10 +198,22 @@ const Q=[
 {s:5,id:'family',q:'How does your family feel about you preparing?',o:[['They are pushing me towards it',{base:1},'pressure'],['Supportive, emotionally and with money',{base:3}],['Neutral; it is my call',{base:2}],['Against it, or I would be on my own',{base:0}]]},
 {s:5,id:'now',q:'What are you doing right now?',o:[['Still studying',{base:2},'student'],['Working full-time',{base:2},'work'],['Working part-time',{base:2},'part'],['Not studying or working',{base:1},'free']]},
 {s:5,id:'age',t:'age'},
-{s:6,id:'adhd',priv:1,q:'Has ADHD (attention deficit) ever been diagnosed or suspected for you?',o:[['Diagnosed, and I am being treated',{},'adhdT'],['Diagnosed, but not treated now',{},'adhd'],['Not diagnosed, but I strongly suspect it',{},'adhdS'],['No',{}],['I\'d rather not say',{}]]},
-{s:6,id:'focus',priv:1,q:'Which sounds most like your focus?',o:[['Steady: I can sit and work most days',{stam:1}],['Bursts of deep focus for days, then crashes where I can barely start',{},'burstF'],['Starting is the hardest part; once going, I am fine',{},'start'],['Scattered: I switch tasks often and lose the thread',{},'scatter']]},
-{s:6,id:'mood',priv:1,q:'In the past year, how often has anxiety or low mood got in the way of your work?',o:[['Rarely',{solo:1}],['Sometimes',{}],['Often',{},'mood']]},
-{s:6,id:'sleep',priv:1,q:'Your sleep on most nights:',o:[['7–8 hours at regular times',{stam:1}],['Enough hours, but at irregular times',{},'sleepI'],['Usually under 6 hours',{},'sleepL']]}];
+{s:6,id:'c_hours',q:'Honestly, how many focused hours a day could you give, on most days, for the next three years?',o:[['2 to 3 hours',{commit:0},'h2'],['4 to 5 hours',{commit:1},'h4'],['6 to 8 hours',{commit:3},'h6'],['More than 8 hours',{commit:2},'h8']]},
+{s:6,id:'c_give',t:'multi',q:'What are you ready to give up or change for three years? Pick all that apply.',o:['Most weekend outings and events','Social media and casual phone time','A job offer or faster job growth','Moving to a new city for coaching or quiet','Some festivals and family functions','Hobbies, cut down to just one']},
+{s:6,id:'c_year1',q:'A full year in, you have not cleared Prelims. What would you do?',o:[['Stop; one year is enough to know',{commit:0},'quit1'],['Continue exactly as before',{commit:1}],['Find what went wrong, change my approach, and continue',{commit:3,fail:1}],['Take a job and keep preparing alongside',{commit:2}]]},
+{s:6,id:'c_att',q:'How many attempts would you give before moving to your Plan B?',o:[['One',{commit:0},'a1'],['Two',{commit:2}],['Three',{commit:3}],['As many as it takes',{commit:1},'aInf']]},
+{s:6,id:'c_phone',q:'On a typical day, how much time goes to your phone or social media, outside work or study?',o:[['Under 1 hour',{commit:3}],['1 to 2 hours',{commit:2}],['3 to 4 hours',{commit:1},'phone'],['More than 4 hours',{commit:0},'phone']]},
+{s:6,id:'c_trial',q:'Would you start a 30-day trial this week: four focused hours a day, one newspaper, and three written answers a week?',o:[['Yes, I can start this week',{commit:3},'trialY'],['Yes, but in a few weeks',{commit:2}],['I am not sure I want to yet',{commit:0},'trialN']]},
+{s:7,id:'adhd',priv:1,q:'Has ADHD (attention deficit) ever been diagnosed or suspected for you?',o:[['Diagnosed, and I am being treated',{},'adhdT'],['Diagnosed, but not treated now',{},'adhd'],['Not diagnosed, but I strongly suspect it',{},'adhdS'],['No',{}],['I\'d rather not say',{},'nosay']]},
+{s:7,id:'focus',priv:1,q:'Which sounds most like your focus?',o:[['Steady: I can sit and work most days',{stam:1}],['Bursts of deep focus for days, then crashes where I can barely start',{},'burstF'],['Starting is the hardest part; once going, I am fine',{},'start'],['Scattered: I switch tasks often and lose the thread',{},'scatter']]},
+{s:7,id:'mood',priv:1,q:'In the past year, how often has anxiety or low mood got in the way of your work?',o:[['Rarely',{solo:1}],['Sometimes',{}],['Often',{},'mood']]},
+{s:7,id:'sleep',priv:1,q:'Your sleep on most nights:',o:[['7–8 hours at regular times',{stam:1}],['Enough hours, but at irregular times',{},'sleepI'],['Usually under 6 hours',{},'sleepL']]},
+{s:7,id:'m_cope',priv:1,q:'When stress builds up, what do you usually do?',o:[['Talk it through with someone',{}],['Exercise, walk or do something physical',{}],['Withdraw and keep it to myself',{},'withdraw'],['Scroll, eat or sleep more to escape it',{},'escape'],['I\'d rather not say',{},'nosay']]},
+{s:7,id:'m_person',priv:1,q:'Is there at least one person you can talk to honestly when you are low?',o:[['Yes, more than one',{}],['Yes, one person',{}],['Not really',{},'alone'],['I\'d rather not say',{},'nosay']]},
+{s:7,id:'m_low',priv:1,q:'Have you ever had a stretch of two weeks or more of feeling low, or losing interest in things you usually enjoy?',o:[['No',{}],['Once, a while ago',{},'lowOnce'],['More than once, or right now',{},'lowSpell'],['I\'d rather not say',{},'nosay']]},
+{s:7,id:'m_compare',priv:1,q:'How do you usually feel when friends succeed before you?',o:[['Happy for them, and it motivates me',{}],['A small sting that passes',{}],['It stays with me and pulls me down',{},'compare'],['I\'d rather not say',{},'nosay']]},
+{s:7,id:'m_blank',priv:1,q:'Do you ever blank out in an exam even when you know the answer?',o:[['Rarely or never',{}],['Sometimes',{},'blankS'],['Often',{},'blank'],['I\'d rather not say',{},'nosay']]},
+{s:7,id:'m_counsel',priv:1,q:'Would you be open to talking to a counsellor if preparation ever gets heavy?',o:[['Yes',{},'counselY'],['Maybe',{}],['No',{},'counselN']]}];
 const CHECKS=['I finished inside 7 minutes','My opening line framed the issue (a fact, ruling or definition)','I covered at least three angles (for example rights, discipline, transparency, public trust)','I used at least one example, data point, rule or court case','My conclusion was balanced and forward-looking','Short paragraphs or points, plain words, roughly 150 words'];
 const KEY='upsc-file-v2',$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -280,10 +301,11 @@ const sum={},max={},F=new Set();
 for(const k in D){sum[k]=0;max[k]=0}
 for(const q of Q){const v=S.a[q.id];
 if(q.o&&!q.t){const dims=new Set(q.o.flatMap(o=>Object.keys(o[1])));
-if(v==null){continue}
+if(v==null||q.o[v][2]==='nosay'){continue}
 for(const d of dims){max[d]+=Math.max(...q.o.map(o=>o[1][d]||0));sum[d]+=q.o[v][1][d]||0}
 if(q.o[v][2])F.add(q.o[v][2])}
-if(q.t==='multi'&&Array.isArray(v)){max.why+=3;max.read+=2;sum.why+=Math.min(3,v.length*.75);sum.read+=Math.min(2,v.length*.4);if(v.length<=1)F.add('nointerest')}
+if(q.t==='multi'&&q.id==='c_give'&&Array.isArray(v)){max.commit+=3;sum.commit+=Math.min(3,v.length*.75);if(v.length<=1)F.add('nogive')}
+else if(q.t==='multi'&&Array.isArray(v)){max.why+=3;max.read+=2;sum.why+=Math.min(3,v.length*.75);sum.read+=Math.min(2,v.length*.4);if(v.length<=1)F.add('nointerest')}
 if(q.t==='write'&&v){if(v.skipped){F.add('noWrite')}else{const c=(v.chk||[]).filter(Boolean).length;max.write+=6;sum.write+=c;if(v.sec>480)F.add('slow')}}}
 const sc={};for(const k in D)sc[k]=max[k]?Math.round(sum[k]/max[k]*100):50;
 return{sc,F};
@@ -303,10 +325,16 @@ function letterHTML(){return `<div class="letter">${bq('a')}${bq('b')}
 function letterView(fromQuiz){document.body.classList.add('lmode');
 $('app').innerHTML=`<section class="lscreen">${letterHTML()}<div class="lnext"><button class="btn pri" id="bk">${fromQuiz?'See what we found together':'Back to my result'}</button></div></section>`;
 $('bk').addEventListener('click',()=>{S.seen=1;save();if(location.hash==='#letter')history.replaceState(null,'',location.pathname+location.search);swap(render)})}
+function alts(sc,F){const alt=[];
+if(sc.read>=60&&sc.write>=55)alt.push(['Policy research or think tanks','Your reading and writing are strengths; this route shapes policy without the exam lottery.']);
+if(sc.why>=55&&sc.solo<50)alt.push(['State PSC','Similar district work, a smaller syllabus, better odds, often closer to home.']);
+if(sc.base<50||F.has('secure'))alt.push(['RBI Grade B, SEBI or NABARD','Shorter exams, strong pay and stability, and your UPSC reading carries straight over.']);
+if(sc.solo<50&&sc.stam>=50)alt.push(['Development sector, CSR or public-facing management','Public impact with people and variety around you every day.']);
+if(alt.length<2)alt.push(['Prepare while working','Keep your income and career growth; sit Prelims from your job and decide after one real attempt.']);return alt}
 function result(){
 const{sc,F}=score(),nm=S.name.trim()||'You',you=S.name.trim()?S.name.trim():'you';
 const core=['learn','stam','fail','read','why','solo'];
-const wts={learn:1,stam:1.3,fail:1.3,read:1,why:1.3,solo:1,write:.7,base:.8};
+const wts={learn:1,stam:1.3,fail:1.3,read:1,why:1.3,solo:1,write:.7,base:.8,commit:1.2};
 let tw=0,ts=0;for(const k in sc){ts+=sc[k]*wts[k];tw+=wts[k]}const overall=Math.round(ts/tw);
 const weakCore=core.filter(k=>sc[k]<45);
 let v,vtxt;
@@ -320,7 +348,8 @@ const soft={'Re-check your reason first':['Let\'s find your real why','Here is t
 'Strong starting point':['You are ready to begin','The qualities that take longest to grow are already part of you. The honest part: even strong candidates usually need three or four attempts, so method, patience and a clear stopping rule will decide the rest.'],
 'Suited, with conditions':['Ready, with a few things to shape',`You have a real base to build on. The honest part: ${gs||'a few habits'} still need shaping before the exam clock starts, and most people who clear UPSC need three or four attempts. Every one of these can be learned, so treat the first months as your warm-up.`],
 'Build the foundation first':['Your first chapter: build the base',`Here is the honest picture: ${gs||'several habits'} ${gl.length===1?'is':'are'} not yet where ${gl.length===1?'it usually is':'they usually are'} for people who clear this exam, and UPSC tests ${gl.length===1?'it':'them'} hard. That is a starting point, not a ceiling. Each can be built, and six focused months on the plan below will show you clearly how far you have come.`]};[v,vtxt]=soft[v]}
-const BM={learn:8,stam:9,fail:6,read:8,why:0,solo:4,write:5,base:0};
+const alt=alts(sc,F),alt0=()=>alt[0][0];
+const BM={learn:8,stam:9,fail:6,read:8,why:0,solo:4,write:5,base:0,commit:0};
 const found=Math.round(Object.keys(BM).reduce((a,k)=>a+Math.max(0,70-sc[k])/70*BM[k],0)*.55);
 const attn=F.has('adhdT')||F.has('adhd')||F.has('adhdS');
 const attnPattern=F.has('burstF')||F.has('scatter')||F.has('start')||F.has('burst');
@@ -328,6 +357,15 @@ const work=F.has('work')||F.has('part');
 const hours=work?'3–4 focused hours on weekdays, 8–10 at weekends':attn||attnPattern?'4–6 focused hours in short sprints':'7–9 focused hours, six days a week';
 const effort=RS?(overall>=70?'Steady':overall>=55?'Focused':'Committed'):overall>=70?'Steady':overall>=55?'Heavy':'Very heavy';
 const at=attempts();
+const HR={h2:2.5,h4:4.5,h6:7,h8:8.5},hk=['h2','h4','h6','h8'].find(k=>F.has(k));const myH=hk?Math.round(HR[hk]*310*3/100)*100:null,BENCH=5500;
+const today=new Date(),mon=new Date(today.getFullYear(),today.getMonth(),today.getDate()+((8-today.getDay())%7||7)),chk=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+90);
+const fd=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'long'});
+let rec,recWhy;
+if(sc.why<40){rec=`Pause the UPSC decision, and spend the next three months exploring ${alt0()}.`;recWhy='Your reason for UPSC is not yet your own. Find it first; the effort follows the reason.'}
+else if(F.has('trialN')){rec='Not yet. Come back to this decision once you feel ready to try a 30-day trial.';recWhy='You are not sure you want to start even a short trial, and that hesitation is worth listening to before committing three years.'}
+else if(myH&&myH<BENCH*.6){rec=work?`Prepare alongside your job, starting ${fd(mon)}, and plan on four to five years rather than three.`:`Not full-time yet. Start a 90-day trial on ${fd(mon)} and see whether your daily hours can grow.`;recWhy=`You can give about ${myH.toLocaleString('en-IN')} hours over three years; this path usually asks around ${BENCH.toLocaleString('en-IN')}.`}
+else if(v==='Strong starting point'&&sc.commit>=65){rec=`Go for it. Start on ${fd(mon)}, with your stopping rule written down on day one.`;recWhy='The hardest traits are already in place, and you are ready to give the time this path asks.'}
+else{rec=`Start a 90-day trial on ${fd(mon)}, keeping your current path, and decide on ${fd(chk)}.`;recWhy='Decide using three checkpoints: you studied on at least 75 of the 90 days, your Prelims mock score rose by 20 marks or more, and you still want it.'}
 const bar=k=>`<div class="bar"><span><strong>${D[k].n}</strong></span><div class="t"><i class="${sc[k]<45?'lo':''}" style="width:${Math.max(3,sc[k])}%"></i><u></u></div><span class="v">${sc[k]}</span><small>${D[k].why}. Builds in: ${D[k].b}.</small></div>`;
 const st={cram:['You have been a last-minute studier','Cramming works when the syllabus fits in two weeks. UPSC\'s takes years and is tested a year after you study it, so the first change is to revise on a schedule (day 1, day 7, day 30) and take a test every week, so the exam pressure you need arrives every Sunday instead of once a year.'],
 burst:['You have been bright but inconsistent','Your best work comes in bursts when something grabs you. Do not fight that with a 12-hour timetable; one aspirant with this profile said they "wasted 2 years trying to stick to the ideal aspirant routine". Plan weekly targets instead of daily hours, and put dull subjects inside test-series deadlines.'],
@@ -344,6 +382,10 @@ if(sc.stam<55||F.has('ext'))plan.push(`<strong>Borrow structure.</strong> You ha
 if(F.has('identity')||sc.solo<50)plan.push(`<strong>Keep a life outside the exam.</strong> One evening a week with friends, daily exercise, and no more than two years away from paid work. Aspirants who tied their whole identity to selection struggled most.`);
 if(F.has('nomoney')||sc.base<45)plan.push(`<strong>Do not quit for this yet.</strong> With your runway, prepare while earning. Many selectees did, including Animesh Pradhan (AIR 2, 2023) while working full-time at Indian Oil. Consider sitting your first Prelims while still employed.`);
 if(F.has('pressure'))plan.push(`<strong>Separate your wish from your family's.</strong> Before starting, write down what you would choose if nobody would be disappointed. Pressure-driven preparation is one of the patterns behind burnout.`);
+if(F.has('phone'))plan.push(`<strong>Win back your phone hours.</strong> Set app timers, keep the phone in another room while studying, and move social media to one fixed slot a day. That alone can free one to two hours.`);
+if(F.has('quit1')||F.has('a1'))plan.push(`<strong>Treat year one as a trial, not the verdict.</strong> Most selectees clear on their third or fourth attempt, so a first-year miss is the norm, not a sign. Decide in advance what result in year one would tell you to continue.`);
+if(F.has('aInf'))plan.push(`<strong>Put a number on your attempts.</strong> "As many as it takes" is the pattern behind most stories of regret. Pick a number now, while you are calm.`);
+if(F.has('nogive'))plan.push(`<strong>Decide what you will give up.</strong> Three years of preparation needs space carved out of something. Choose two things now, so the choice is not made for you later.`);
 plan.push(`<strong>Set your stopping rule today</strong>, in writing: for example, two serious attempts, or no Prelims cut-off-level mock scores by month 10, then move to your Plan B.`);
 const A=[];
 if(attn){A.push('ADHD does not rule you out. But no top-100 topper has publicly described preparing with ADHD, so there is no ready-made playbook: you will be building your own, and that is fine.');
@@ -355,14 +397,18 @@ A.push('Study actively: previous-year questions, flashcards (image flashcards wo
 A.push('Mains punishes time loss more than lack of knowledge. Practise every answer against a visible timer from the first week.');
 A.push('Prelims, with its breadth, speed and negative marking, is usually the hardest stage for this profile. Take many full-length mocks.');
 A.push('ADHD is not listed as a benchmark disability, so extra time or a scribe is not automatic. If you think you need support, ask your psychiatrist about documentation and check the year\'s notification early.')}
-if(F.has('mood'))A.push('Anxiety or low mood has been getting in the way. Talk to a counsellor or psychiatrist before starting; officers who hid panic attacks during preparation say that was the mistake. India\'s free Tele-MANAS helpline is 14416.');
+const care=['withdraw','escape','alone','lowSpell','lowOnce','compare','blank','blankS','mood'].some(k=>F.has(k));
+if(F.has('lowSpell'))A.push('You have been through low phases before. Talk to a counsellor before you start, not when it gets heavy, and keep one fully free day every week. If things ever feel too much, India\'s free Tele-MANAS helpline is 14416, any time of day.');
+if(F.has('withdraw')||F.has('escape'))A.push(`When stress builds, you tend to ${F.has('withdraw')?'withdraw':'escape into your phone, food or sleep'}. Write down two things you will do on bad days instead, such as a walk or a call to one person, and keep that note on your desk.`);
+if(F.has('alone'))A.push('Find one check-in person before starting: a friend, sibling or study partner you talk to every week. Isolation is the most common thread in stories of aspirants who burned out.');
+if(F.has('compare'))A.push('Results season will be hard. Mute result posts and toppers\' pages for those weeks, and compare yourself only with your own past mock scores.');
+if(F.has('blank')||F.has('blankS'))A.push('Blanking out is a known exam-anxiety pattern, and it is trainable: a full-length mock every week under real timing, and a two-minute slow-breathing routine before every paper.');
+if(care&&F.has('counselN'))A.push('You said no to a counsellor, and that is your call. Even a single conversation early on can make the hard months lighter, so keep the option open.');
+if(care&&F.has('counselY'))A.push('You are open to a counsellor. Line one up now, so support is already there when you need it.');
+if(F.has('mood')&&!F.has('lowSpell'))A.push('Anxiety or low mood has been getting in the way. Talk to a counsellor or psychiatrist before starting; officers who hid panic attacks during preparation say that was the mistake. India\'s free Tele-MANAS helpline is 14416.');
 if(F.has('sleepL')||F.has('sleepI'))A.push('Fix sleep first: regular 7–8 hours. Both topper routines and ADHD guidance call it the single biggest lever on memory and focus.');
-const alt=[];
-if(sc.read>=60&&sc.write>=55)alt.push(['Policy research or think tanks','Your reading and writing are strengths; this route shapes policy without the exam lottery.']);
-if(sc.why>=55&&sc.solo<50)alt.push(['State PSC','Similar district work, a smaller syllabus, better odds, often closer to home.']);
-if(sc.base<50||F.has('secure'))alt.push(['RBI Grade B, SEBI or NABARD','Shorter exams, strong pay and stability, and your UPSC reading carries straight over.']);
-if(sc.solo<50&&sc.stam>=50)alt.push(['Development sector, CSR or public-facing management','Public impact with people and variety around you every day.']);
-if(alt.length<2)alt.push(['Prepare while working','Keep your income and career growth; sit Prelims from your job and decide after one real attempt.']);
+
+
 const ds=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
 const strong=Object.keys(D).filter(k=>sc[k]>=70).map(k=>D[k].n.toLowerCase()),gaps=Object.keys(D).filter(k=>sc[k]<55).map(k=>D[k].n.toLowerCase());
 const note=`Date: ${ds}
@@ -375,6 +421,8 @@ Already strong: ${strong.join(', ')||'nothing above 70 yet'}.
 To build: ${gaps.join(', ')||'no major gaps'}.
 Foundation before starting the clock: about ${found} months.
 Effort level: ${effort}; daily target ${hours}.
+${myH?`Hours I can give over 3 years: about ${myH.toLocaleString('en-IN')} (path usually asks ~${BENCH.toLocaleString('en-IN')}).`:''}
+Suggestion: ${rec}
 ${at?`Attempts allowed: ${at.max>=99?'unlimited within age':at.max} (upper age ${at.upper}).`:''}
 Stopping rule: ______________________
 Plan B: ${alt[0][0]}`;
@@ -383,19 +431,21 @@ $('app').innerHTML=`
 <p class="mute" style="margin:0">${RS?'What we found together<br><button class="lnk" id="again">Read your letter again</button>':esc(nm)+'\'s result'}</p>
 <div class="stamp">${v}</div>
 <p style="font-size:19px">${vtxt}</p>
+<div class="rec"><span class="mute sm">${RS?'My honest suggestion':'Recommendation'}</span><b>${rec}</b><p>${recWhy}</p>
+${myH?`<div class="hrs"><div><span>What you can give</span><i style="width:${Math.min(100,myH/Math.max(myH,BENCH)*100)}%"></i><em>${myH.toLocaleString('en-IN')} hrs</em></div><div><span>What this path usually asks</span><i class="b" style="width:${BENCH/Math.max(myH,BENCH)*100}%"></i><em>~${BENCH.toLocaleString('en-IN')} hrs</em></div></div><p class="mute sm" style="margin:6px 0 0">Over three years, allowing about 55 rest days a year.</p>`:''}</div>
 <div class="figs"><div><b>${overall}<small style="font-size:18px">/100</small></b><span>${RS?'where you are starting from':'overall fit'}</span></div><div class="r"><b>${found} months</b><span>of foundation work before the exam clock starts</span></div><div><b>${effort}</b><span>${RS?'the commitment this path asks of you':'effort compared with a typical selectee'}</span></div><div><b>${at?(at.max>=99?'No limit':at.max):'—'}</b><span>attempts your age and category allow${at?` (to age ${at.upper})`:''}</span></div></div>
 </div></section>
 <section class="band sub"><div class="in grid">
 <div class="panel"><h2>Your profile</h2><p class="mute sm">The dashed line at 70 is roughly where topper interviews place these traits. ${RS?'Pink bars are places to grow, not weaknesses.':'Red bars are below 45.'}</p>
 <div class="grp">Hard to build: who you already are</div>${core.map(bar).join('')}
-<div class="grp">Trainable or circumstantial</div>${['write','base'].map(bar).join('')}</div>
+<div class="grp">Your choices and circumstances</div>${['commit','write','base'].map(bar).join('')}</div>
 <div style="position:sticky;top:16px"><div class="panel"><h3>${st[sk][0]}</h3><p>${st[sk][1]}</p>
 <h3 style="margin-top:16px">How hard you would have to work</h3><p>Daily target: <strong>${hours}</strong>. Most selectees succeed on their third or fourth attempt, so plan for 3–5 years, ${at?`which would take ${you} to about ${at.age+4}`:'not one'}.</p>
 ${S.a.dc!=null&&!F.has('dcok')?'<div class="warn">You picked the wrong picture of a Collector\'s week. It is mostly revenue and land work, scheme delivery, disaster and law-and-order coordination, grievance hearings and meetings. A former Finance Secretary says most aspirants do not know this, and that is where disappointment starts.</div>':''}
 ${F.has('rigid')?'<div class="warn">Only IAS or IPS will do for you. Final service depends on rank, so many selectees get other services. Decide now whether IRS, IFoS or a state service would still feel like winning.</div>':''}
 </div></div>
 </div></section>
-${A.length?`<section class="band"><div class="in"><h2>Making it work with your attention and mind</h2><p class="mute">From your private answers. These change your plan, not your verdict.</p><ul class="plan">${A.map(x=>`<li>${x}</li>`).join('')}</ul></div></section>`:''}
+${A.length?`<section class="band"><div class="in"><h2>${RS?'Taking care of your mind along the way':'Your mind and wellbeing'}</h2><p class="mute">From your private answers. These change your plan, not your verdict.</p><ul class="plan">${A.map(x=>`<li>${x}</li>`).join('')}</ul></div></section>`:''}
 <section class="band ${A.length?'sub':''}"><div class="in"><h2>Your next six months</h2><ol class="plan">${plan.map(x=>`<li>${x}</li>`).join('')}</ol>
 <h3 style="margin-top:20px">Paths that may suit you better, or alongside</h3><div class="cols">${alt.map(([t,d])=>`<div class="panel"><strong>${t}</strong><p class="sm mute" style="margin:4px 0 0">${d}</p></div>`).join('')}</div></div></section>
 <section class="band ${A.length?'':'sub'}"><div class="in"><h2>What toppers say they had</h2><p>Every recent AIR 1 failed at least once. What they share is not brilliance, but what they did with failure.</p>
