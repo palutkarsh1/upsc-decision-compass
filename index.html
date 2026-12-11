@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPSC decision compass</title>
+<meta name="claude:search" content="An interactive self-assessment for deciding whether to prepare for India's UPSC Civil Services Exam. You rate eight readiness traits and four personality energies, see a live radar chart, a verdict stamp and your best-fit career paths, then work out time, cost and age with a calculator and compare success and failure outcomes. Styled like a khaki government file with a green notesheet; a career quiz and decision worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, honest, a serious personal decision
+   IDEA the khaki government file: buff cover, red tape, a green notesheet where the decision is noted
+   PICTURE live radar of eight readiness traits with a rubber-stamp verdict pressed on it
+   COLOUR buff file ground, near-black ink, fountain-pen blue support, red-tape accent, notesheet green only on the note
+   TYPE Mukta 800 display + Hind text (both Indian foundries)
+   LAYOUT title across the top; sliders left, sticky radar + verdict right; stacks title, radar, sliders on phone */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f1,#14120e);--buff:light-dark(#e8d6ae,#2a2419);--panel:light-dark(#fff,#1e1b15);
+--ink:light-dark(#1d1a14,#f1ebdd);--mute:light-dark(#5e5547,#b6ab96);--line:light-dark(#d8ccb3,#3a3327);
+--blue:light-dark(#1f3a93,#8ea8ff);--red:light-dark(#b8222a,#ff7a70);--green:light-dark(#e3efdc,#1b2a1d);--gline:light-dark(#9fc18f,#3d5a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mukta,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:10px}
+h3{font-size:21px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--buff);border-bottom:6px solid var(--red)}
+.lede{font-size:18px;color:var(--mute);margin-top:12px;max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--buff)}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2vw,24px)}
+.sticky{position:sticky;top:64px}
+.q{padding:12px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border:0}
+.q label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.q label b{font-family:Mukta;font-size:20px;color:var(--blue);white-space:nowrap}
+.q small{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin:2px 0 6px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+input[type=range]{width:100%;height:44px;background:none;-webkit-appearance:none;appearance:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--blue);margin-top:-9px;border:3px solid var(--panel);box-shadow:0 0 0 1px var(--blue)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--blue);border:3px solid var(--panel)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+select,input[type=number]{font:16px Hind,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);min-height:44px;width:100%}
+.tabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.tabs button,.btn{font:600 15px Hind,sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;font:600 13px Hind,sans-serif;fill:var(--ink)}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big{font:800 clamp(48px,7vw,72px)/1 Mukta,sans-serif;color:var(--blue)}
+.stamp{display:inline-block;transform:rotate(-4deg);border:3px solid var(--red);color:var(--red);font:800 20px/1.1 Mukta,sans-serif;padding:8px 14px;border-radius:6px;margin:8px 0 10px;transition:transform .35s}
+.stamp.pop{transform:rotate(-4deg) scale(1.08)}
+.weak{font-size:15px;color:var(--mute)}
+.weak strong{color:var(--ink)}
+.bars .row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.bars .bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .bar i{display:block;height:100%;background:var(--mute);border-radius:7px}
+.bars .row.hi .bar i{background:var(--blue)}
+.bars .row.up .bar i{background:var(--red)}
+.bars .row span:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.bars .why{grid-column:1/-1;font-size:14px;color:var(--mute);margin-top:-4px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:16px 0}
+.figs div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.figs b{display:block;font:800 clamp(24px,3vw,32px)/1.1 Mukta,sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.funnel .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:6px 0}
+.funnel .bar{height:22px}
+.funnel .bar i{display:block;height:100%;background:var(--blue);border-radius:3px;min-width:3px}
+.funnel .row:last-child .bar i{background:var(--red)}
+.funnel span:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.cycle{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin:12px 0 4px}
+.cycle div{height:40px;border-radius:3px;background:var(--line);position:relative}
+.cycle .p{background:var(--blue)}.cycle .m{background:var(--red)}.cycle .i{background:var(--ink)}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--mute);text-align:center}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:8px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.calc label{font-weight:600;font-size:15px;display:block;margin-bottom:4px}
+.out{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
+.out div{border-left:4px solid var(--blue);padding:4px 12px}
+.out b{display:block;font:800 clamp(26px,3.4vw,36px)/1.1 Mukta,sans-serif;white-space:nowrap}
+.out span{font-size:14px;color:var(--mute)}
+.warn{border-left:4px solid var(--red);padding:8px 14px;background:color-mix(in srgb,var(--red) 8%,var(--panel));border-radius:0 8px 8px 0;margin-top:14px}
+.fork h3{display:flex;align-items:center;gap:10px}
+.fork .tag{font:700 13px Hind;padding:2px 8px;border-radius:4px;color:#fff;background:var(--blue)}
+.fork .fail .tag{background:var(--red)}
+ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--blue)}
+.check span small{display:block;color:var(--mute);font-size:14px}
+.note{background:var(--green);border:1px solid var(--gline);border-radius:4px;padding:20px 22px 20px 56px;position:relative;background-image:repeating-linear-gradient(transparent 0 31px,var(--gline) 31px 32px);line-height:32px;white-space:pre-wrap;font-size:16px}
+.note::before{content:"";position:absolute;left:40px;top:0;bottom:0;border-left:2px solid var(--red)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+td.n{text-align:right;white-space:nowrap}
+footer{background:var(--buff);font-size:14px;color:var(--mute)}
+.sub{background:var(--buff)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.pic{order:-1}}
+@media(max-width:600px){.fig{min-height:300px}.bars .row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.6em}.funnel .row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 5.5em}.note{padding-left:40px}.note::before{left:26px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700}}
+@media(prefers-reduced-motion:reduce){.stamp{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+<h1>Should you prepare for UPSC?</h1>
+<p class="lede">Rate yourself honestly on what the Civil Services Exam actually demands, see where your natural strengths point, and count the years, money and odds before you commit. Your answers stay in this browser.</p>
+</div></header>
+<nav aria-label="Sections"><div class="in">
+<a href="#readiness">Readiness</a><a href="#fit">Natural fit</a><a href="#exam">The exam</a><a href="#cost">Time and cost</a><a href="#outcomes">Win or lose</a><a href="#trial">30-day trial</a><a href="#note">Your decision</a>
+</div></nav>
+
+<section class="band" id="readiness"><div class="in grid">
+<div>
+<h2>Skills you need before you start</h2>
+<p>These are the eight traits toppers and coaches keep naming. Score what you have <em>shown</em>, not what you hope. 1 means rarely true, 5 means proven many times.</p>
+<div class="tabs" role="group" aria-label="Question set"><button type="button" id="tabA" aria-pressed="true">Readiness traits</button><button type="button" id="tabB" aria-pressed="false">Personality energy</button></div>
+<div class="panel" id="qA"></div>
+<div class="panel" id="qB" hidden></div>
+</div>
+<div class="pic sticky"><div class="panel">
+<div class="score"><span class="big" id="pct">0%</span><span>readiness for UPSC</span></div>
+<div class="stamp" id="stamp">…</div>
+<div class="fig" id="radar"><svg aria-label="Radar chart of the eight readiness traits"></svg></div>
+<p class="weak" id="weak"></p>
+</div></div>
+</div></section>
+
+<section class="band sub" id="fit"><div class="in grid">
+<div>
+<h2>Where your strengths point</h2>
+<p>No career is effortless. What feels effortless is work that uses your strongest traits and matches how you get energy, so you recover faster than you tire. This ranks paths by how closely they match your twelve answers, including the personality-energy tab.</p>
+<p class="weak">A reflection aid, not a psychometric test. Use it to see which paths deserve a closer look.</p>
+</div>
+<div class="panel bars" id="careers"></div>
+</div></section>
+
+<section class="band" id="exam"><div class="in">
+<h2>What the exam actually is</h2>
+<p>Three stages, roughly one year per attempt. Only Mains and Interview marks decide your rank; Prelims is a filter.</p>
+<div class="cycle" aria-hidden="true" id="cyc"></div>
+<div class="months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+<div class="key"><span><i style="background:var(--blue)"></i>Prelims (late May or June)</span><span><i style="background:var(--red)"></i>Mains (Aug to Sep)</span><span><i style="background:var(--ink)"></i>Interview (Jan to Apr, next year)</span></div>
+<div class="cols" style="margin-top:24px">
+<div class="panel"><h3>Prelims: the filter</h3><ul><li>GS Paper I: 100 objective questions, 200 marks, negative marking of one-third</li><li>CSAT Paper II: aptitude, qualifying at 33%</li><li>Cut-off has typically sat around 85–98 marks for general category</li></ul></div>
+<div class="panel"><h3>Mains: the real test</h3><ul><li>Nine written papers over about a week</li><li>Two qualifying language papers (300 each)</li><li>Essay, GS I–IV and two Optional papers: 1,750 marks</li><li>Around 20 answers in 3 hours per GS paper</li></ul></div>
+<div class="panel"><h3>Personality test</h3><ul><li>A 275-mark interview by a UPSC board</li><li>Tests composure, balance and judgement, not facts</li><li>Final merit list out of 2,025 marks</li></ul></div>
+</div>
+<h3 style="margin-top:28px">The funnel, one recent cycle (about)</h3>
+<div class="funnel" id="funnel"></div>
+<p class="weak">Rounded from recent UPSC annual reports and results; numbers move a little every year.</p>
+</div></section>
+
+<section class="band sub" id="cost"><div class="in">
+<h2>Time, money and age it will cost</h2>
+<p>Enter your situation. The figures update as you type.</p>
+<div class="panel">
+<div class="calc">
+<div><label for="age">Your age now</label><input type="number" id="age" min="18" max="45" value="23"></div>
+<div><label for="cat">Category</label><select id="cat"><option value="gen">General / EWS</option><option value="obc">OBC</option><option value="sc">SC / ST</option><option value="pwd">PwBD</option></select></div>
+<div><label for="prep">Months of prep before first Prelims</label><input type="number" id="prep" min="0" max="36" value="12"></div>
+<div><label for="att">Attempts you would allow yourself</label><input type="number" id="att" min="1" max="9" value="3"></div>
+<div><label for="mon">Monthly living + study cost (₹)</label><input type="number" id="mon" min="0" step="1000" value="25000"></div>
+<div><label for="sal">Monthly salary you give up (₹)</label><input type="number" id="sal" min="0" step="1000" value="40000"></div>
+<div><label for="run">Savings or support runway (months)</label><input type="number" id="run" min="0" max="120" value="24"></div>
+</div>
+<div class="out" id="out"></div>
+<div id="warn"></div>
+</div>
+<p class="weak" style="margin-top:12px">Rules used: age 21–32 for General/EWS with 6 attempts; OBC up to 35 with 9; SC/ST up to 37 with no attempt limit; PwBD up to 42 with 9 (unlimited for SC/ST PwBD). Check the current year's notification before deciding. Full coaching typically costs ₹1–2.5 lakh on top of living costs.</p>
+</div></section>
+
+<section class="band" id="outcomes"><div class="in">
+<h2>If you win, and if you don't</h2>
+<p>Most people who sit Prelims never reach the final list, including many talented ones. Decide now what failure would look like, so it costs you a chapter, not your career.</p>
+<div class="cols fork">
+<div class="panel"><h3><span class="tag">Success</span> What changes</h3><ul>
+<li>Entry into IAS, IPS, IFS, IRS and 20-odd other services, by rank and preference</li>
+<li>Pay at Level 10: basic ₹56,100 plus DA, HRA and allowances, roughly ₹90,000–1.1 lakh a month at entry before the 8th Pay Commission revision; housing, vehicle and pension-like security</li>
+<li>Real authority early: a district or sub-division within a few years for IAS</li>
+<li>Frequent transfers, long hours, political pressure, public scrutiny; your family moves with you</li>
+<li>Satisfaction depends almost entirely on whether you wanted service, not status</li>
+</ul></div>
+<div class="panel fail"><h3><span class="tag">No final selection</span> What you keep</h3><ul>
+<li>Deep general knowledge of polity, economy, history and current affairs, plus fast structured writing</li>
+<li>Direct reuse: State PSCs, RBI Grade B, SEBI, NABARD, CAPF, judiciary prep (with law)</li>
+<li>Indirect: policy research, journalism, edtech and teaching, CSR and development sector, MBA entrance</li>
+<li>Costs: a 2–5 year gap that employers will ask about, lost salary growth, and real strain on mental health if you have no exit rule</li>
+</ul></div>
+</div>
+<div class="panel" style="margin-top:20px">
+<h3>Set your exit rule now</h3>
+<p>Write the condition under which you will stop, while you are calm. Example: “If I don't clear Prelims in my second serious attempt, or my mock scores stay under 80 by month 10, I move to Plan B.”</p>
+<div class="calc">
+<div><label for="stop">I will stop if…</label><input type="text" id="stop" style="font:16px Hind;padding:10px;border:1px solid var(--line);border-radius:8px;width:100%;min-height:44px;background:var(--panel);color:var(--ink)" value="I don't clear Prelims by my 2nd serious attempt"></div>
+<div><label for="planb">My Plan B is…</label><input type="text" id="planb" style="font:16px Hind;padding:10px;border:1px solid var(--line);border-radius:8px;width:100%;min-height:44px;background:var(--panel);color:var(--ink)" value="RBI Grade B / State PSC, then policy research"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band sub" id="trial"><div class="in grid">
+<div>
+<h2>Run a 30-day trial before you commit</h2>
+<p>Self-ratings flatter us. These five tasks test the real job of an aspirant at small scale. Tick only what you have actually done; each one adds evidence to your verdict.</p>
+<p class="weak">If the trial month felt like drag rather than curiosity, that is the most useful answer this page can give you.</p>
+</div>
+<div class="panel check" id="checks"></div>
+</div></section>
+
+<section class="band" id="note"><div class="in grid">
+<div>
+<h2>Your decision note</h2>
+<p>Built from everything above. Copy it, date it, and read it again on the hard days, or at your exit checkpoint.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" type="button" id="copy">Copy note</button><button class="btn" type="button" id="reset">Reset answers</button></div>
+<p class="weak" id="copied" style="margin-top:10px" aria-live="polite"></p>
+</div>
+<div class="note" id="sheet"></div>
+</div></section>
+
+<footer class="band"><div class="in"><p>Exam facts are summarised from UPSC notifications and annual reports and change from year to year; always confirm with upsc.gov.in. This tool gives no guarantees about selection.</p></div></footer>
+
+<script>
+{
+const T=[
+{k:'disc',n:'Discipline',l:'Sustained discipline',d:'I have studied or worked 6+ focused hours a day for 3 months straight, without anyone checking.'},
+{k:'read',n:'Retention',l:'Reading and retention',d:'I can read dense material (an NCERT, a report) and recall its key points a week later.'},
+{k:'write',n:'Writing',l:'Writing under time',d:'I can write a clear, structured 200-word answer in 7 minutes on a topic I know.'},
+{k:'anal',n:'Analysis',l:'Multi-sided thinking',d:'I naturally see an issue from economic, social, legal and ethical angles before taking a side.'},
+{k:'resil',n:'Resilience',l:'Emotional resilience',d:'After a big failure I recover and return to work within days, not months.'},
+{k:'int',n:'Interest',l:'Interest in governance',d:'I already follow policy, budgets or public affairs for fun, and want the job for the work, not the title.'},
+{k:'self',n:'Self-direction',l:'Self-directed learning',d:'I can make my own plan, notice when it isn\'t working, and change it without a teacher.'},
+{k:'comm',n:'Composure',l:'Communication and composure',d:'I stay calm and balanced when senior people question or disagree with me.'}];
+const E=[
+{k:'ppl',l:'Where you get energy',a:'Time alone',b:'Time with people'},
+{k:'str',l:'Structure you prefer',a:'Freedom, own rules',b:'Clear hierarchy, rules'},
+{k:'risk',l:'Risk appetite',a:'Stability first',b:'Comfortable with risk'},
+{k:'mode',l:'How you like to work',a:'Analyse and explain',b:'Build and execute'}];
+const C=[
+{n:'Civil services (UPSC)',up:1,v:{disc:5,read:5,write:5,anal:4,resil:5,int:5,self:4,comm:4,ppl:4,str:4,risk:2,mode:4},why:'Public service, authority, long prep'},
+{n:'Regulator / RBI Grade B',v:{disc:4,read:4,write:4,anal:5,resil:3,int:4,self:4,comm:3,ppl:2,str:4,risk:1,mode:2},why:'Economy and policy, shorter exam, stable'},
+{n:'State PSC officer',v:{disc:4,read:4,write:4,anal:3,resil:4,int:5,self:4,comm:4,ppl:4,str:4,risk:2,mode:4},why:'Similar work, closer to home, better odds'},
+{n:'Policy research / think tank',v:{disc:3,read:5,write:5,anal:5,resil:3,int:5,self:4,comm:3,ppl:2,str:2,risk:3,mode:1},why:'Shape policy through ideas and data'},
+{n:'Journalism / writing',v:{disc:3,read:4,write:5,anal:4,resil:4,int:4,self:4,comm:4,ppl:3,str:1,risk:4,mode:2},why:'Explain public life, fast cycles'},
+{n:'Law and judiciary',v:{disc:4,read:5,write:4,anal:5,resil:4,int:3,self:3,comm:5,ppl:3,str:3,risk:3,mode:2},why:'Argument, rules and judgement'},
+{n:'Management / consulting',v:{disc:4,read:3,write:3,anal:4,resil:4,int:2,self:4,comm:5,ppl:4,str:3,risk:3,mode:4},why:'Solve business problems with teams'},
+{n:'Entrepreneurship',v:{disc:4,read:2,write:2,anal:3,resil:5,int:2,self:5,comm:4,ppl:4,str:1,risk:5,mode:5},why:'Build and own something, high risk'},
+{n:'Teaching / academia',v:{disc:3,read:5,write:4,anal:4,resil:3,int:3,self:4,comm:4,ppl:4,str:3,risk:1,mode:1},why:'Learn deeply, explain to others'}];
+const CH=[
+{k:'c1',t:'Studied 6 hours a day on at least 21 of 30 days',s:'Log it in a notebook or app, honestly.'},
+{k:'c2',t:'Read NCERT Polity (Class 11) and Laxmikanth\'s first 10 chapters',s:'Then test recall a week later without notes.'},
+{k:'c3',t:'Attempted a full previous-year Prelims GS paper under timed conditions',s:'Score it with negative marking. Under 60 at the start is normal.'},
+{k:'c4',t:'Wrote 10 Mains answers and had someone critique them',s:'An online answer-writing group or a mentor works.'},
+{k:'c5',t:'Read a national newspaper daily and made short notes',s:'Notice whether you enjoyed it or forced it.'}];
+const KEY='upsc-compass-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const def={disc:3,read:3,write:3,anal:3,resil:3,int:3,self:3,comm:3,ppl:3,str:3,risk:3,mode:3};
+for(const k in def)if(S[k]==null)S[k]=def[k];
+S.ck=S.ck||{};
+const $=id=>document.getElementById(id);
+const fmt=n=>'₹'+(n>=1e7?(n/1e7).toFixed(2)+' cr':n>=1e5?(n/1e5).toFixed(1)+' lakh':Math.round(n).toLocaleString('en-IN'));
+$('qA').innerHTML=T.map(t=>`<div class="q"><label for="r-${t.k}">${t.l}<b id="v-${t.k}"></b></label><small>${t.d}</small><input type="range" id="r-${t.k}" min="1" max="5" step="1" data-k="${t.k}"><div class="ends"><span>Rarely true</span><span>Proven often</span></div></div>`).join('');
+$('qB').innerHTML='<p class="weak">These have no right answer; they only change which careers fit you.</p>'+E.map(t=>`<div class="q"><label for="r-${t.k}">${t.l}<b id="v-${t.k}"></b></label><input type="range" id="r-${t.k}" min="1" max="5" step="1" data-k="${t.k}"><div class="ends"><span>${t.a}</span><span>${t.b}</span></div></div>`).join('');
+$('checks').innerHTML=CH.map(c=>`<label><input type="checkbox" id="${c.k}" data-c="${c.k}"><span>${c.t}<small>${c.s}</small></span></label>`).join('');
+const F=[['Applied',1300000],['Sat Prelims',570000],['Cleared Prelims',14600],['Interviewed',2850],['Final list',1010]];
+$('funnel').innerHTML=F.map(([n,v])=>`<div class="row"><span>${n}</span><div class="bar"><i style="width:${Math.max(v/F[0][1]*100,.3)}%"></i></div><span>${v.toLocaleString('en-IN')}</span></div>`).join('')+`<p class="weak" style="margin-top:8px">About <strong>1 in ${Math.round(F[1][1]/F[4][1])}</strong> of those who sit Prelims make the final list.</p>`;
+$('cyc').innerHTML=Array.from({length:12},(_,i)=>`<div class="${i===4||i===5?'p':i===7||i===8?'m':i<3?'i':''}"></div>`).join('');
+const calcIds=['age','cat','prep','att','mon','sal','run'];
+for(const id of calcIds){if(S[id]!=null)$(id).value=S[id]}
+for(const id of ['stop','planb']){if(S[id]!=null)$(id).value=S[id]}
+for(const c of CH)$(c.k).checked=!!S.ck[c.k];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let R={};
+function compute(){
+const vals=T.map(t=>+S[t.k]);
+const avg=vals.reduce((a,b)=>a+b,0)/vals.length;
+const ev=CH.filter(c=>S.ck[c.k]).length;
+const pct=Math.round(Math.min(100,((avg-1)/4)*88+ev*2.4));
+const low=T.filter(t=>S[t.k]<=2);
+const run=+$('run').value||0;
+let st;
+if(pct>=72&&!low.length&&S.int>=4&&run>=18)st='Go, with an exit rule';
+else if(pct>=50&&S.int>=3)st='Run the 30-day trial first';
+else if(S.int<=2)st='Reconsider your reason';
+else st='Not yet: build the basics';
+R={avg,pct,low,st,ev};
+}
+function radar(){
+const s=$('radar').querySelector('svg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+const sm=W<420,cx=W/2,cy=H/2,r=Math.min(W*(sm?.3:.34),H*.38),n=T.length;
+const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*r*v/5,cy+Math.sin(a)*r*v/5]};
+let g='';
+for(let k=1;k<=5;k++)g+=`<polygon points="${T.map((_,i)=>pt(i,k).join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="${k===5?1.5:1}"/>`;
+T.forEach((_,i)=>{const[x,y]=pt(i,5);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`});
+g+=`<polygon points="${T.map((_,i)=>pt(i,4).join(',')).join(' ')}" fill="none" stroke="var(--red)" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+g+=`<polygon points="${T.map((t,i)=>pt(i,S[t.k]).join(',')).join(' ')}" fill="color-mix(in srgb,var(--blue) 22%,transparent)" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>`;
+T.forEach((t,i)=>{const[x,y]=pt(i,S[t.k]);g+=`<circle cx="${x}" cy="${y}" r="5" fill="${S[t.k]<=2?'var(--red)':'var(--blue)'}"/>`;
+const[lx,ly]=pt(i,5.9);const anc=Math.abs(lx-cx)<8?'middle':lx>cx?'start':'end';g+=`<text x="${lx}" y="${ly+4}" text-anchor="${anc}">${sm?t.n.slice(0,8):t.n}</text>`});
+g+=`<text x="${W-6}" y="${H-8}" text-anchor="end" style="fill:var(--red);font-size:13px">dashed = level most toppers report</text>`;
+s.innerHTML=g;
+}
+function careers(){
+const rows=C.map(c=>{let d=0,w=0;for(const k in c.v){const wt=k in def&&T.some(t=>t.k===k)?1:1.3;d+=Math.abs(c.v[k]-S[k])*wt;w+=4*wt}return{...c,m:Math.round(100*(1-d/w))}}).sort((a,b)=>b.m-a.m);
+const top=rows[0].m;
+$('careers').innerHTML='<h3>Best matches for you</h3>'+rows.map((c,i)=>`<div class="row ${c.up?'up':i<3?'hi':''}"><span><strong>${c.n}</strong></span><div class="bar"><i style="width:${c.m}%"></i></div><span>${c.m}%</span><div class="why">${c.why}${c.up?' · your UPSC rank among nine: '+(rows.indexOf(c)+1):''}</div></div>`).join('');
+R.top=rows.slice(0,3).map(c=>c.n);R.upRank=rows.findIndex(c=>c.up)+1;
+}
+function calc(){
+const age=+$('age').value||0,cat=$('cat').value,prep=+$('prep').value||0,att=+$('att').value||1,mon=+$('mon').value||0,sal=+$('sal').value||0,run=+$('run').value||0;
+const L={gen:[32,6],obc:[35,9],sc:[37,99],pwd:[42,9]}[cat];
+const ageLeft=Math.max(0,L[0]-age+1),maxAtt=Math.min(L[1],ageLeft);
+const use=Math.min(att,maxAtt);
+const months=prep+Math.max(0,use-1)*12+12;
+const cost=months*mon+150000,opp=months*sal;
+const endAge=age+Math.ceil(months/12);
+R.calc={maxAtt,use,months,cost,opp,endAge,run};
+$('out').innerHTML=`<div><b>${maxAtt>=99?'Unlimited':maxAtt}</b><span>attempts your age and category allow (upper age ${L[0]})</span></div><div><b>${(months/12).toFixed(1)} yrs</b><span>if you use ${use} attempt${use>1?'s':''}, prep to final result</span></div><div><b>${endAge}</b><span>your age at the last result</span></div><div><b>${fmt(cost)}</b><span>spent, incl. ₹1.5 lakh coaching and tests</span></div><div style="border-color:var(--red)"><b>${fmt(cost+opp)}</b><span>total, counting salary you give up</span></div>`;
+let w=[];
+if(maxAtt===0)w.push('By the rules used here you are past the upper age limit for your category.');
+else if(att>maxAtt)w.push(`You planned ${att} attempts but only ${maxAtt} fit before the age limit.`);
+if(run<months)w.push(`Your runway of ${run} months is shorter than the ${months} months this plan needs. Plan income (part-time work, tutoring) or fewer attempts.`);
+$('warn').innerHTML=w.map(x=>`<div class="warn">${x}</div>`).join('');
+}
+function note(){
+const d=new Date(),ds=d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+const strong=T.filter(t=>S[t.k]>=4).map(t=>t.l.toLowerCase());
+const c=R.calc;
+$('sheet').textContent=`Date: ${ds}
+Subject: Whether to prepare for the UPSC Civil Services Exam
+
+Readiness: ${R.pct}%. Verdict: ${R.st}.
+Strong: ${strong.length?strong.join(', '):'none rated 4 or above yet'}.
+To build first: ${R.low.length?R.low.map(t=>t.l.toLowerCase()).join(', '):'no trait below 3'}.
+Trial evidence: ${R.ev} of 5 tasks done.
+
+Best-fit paths: ${R.top.join('; ')}. UPSC ranks ${R.upRank} of 9 for me.
+
+Plan: ${c.use} attempt${c.use>1?'s':''}, about ${(c.months/12).toFixed(1)} years, ending at age ${c.endAge}.
+Cost: ${fmt(c.cost)} spent, ${fmt(c.cost+c.opp)} including salary given up. Runway: ${c.run} months.
+
+Exit rule: ${$('stop').value||'not set'}.
+Plan B: ${$('planb').value||'not set'}.`;
+}
+function render(pop){
+compute();
+for(const t of [...T,...E]){$('r-'+t.k).value=S[t.k];$('v-'+t.k).textContent=S[t.k]+'/5'}
+$('pct').textContent=R.pct+'%';
+const st=$('stamp');if(st.textContent!==R.st){st.textContent=R.st;if(pop){st.classList.add('pop');setTimeout(()=>st.classList.remove('pop'),350)}}
+$('weak').innerHTML=R.low.length?`<strong>Build these first:</strong> ${R.low.map(t=>t.l.toLowerCase()).join(', ')}. Each can be trained in 2–3 months before you start the clock.`:R.pct>=72?'<strong>No weak spots below 3.</strong> Confirm it with the 30-day trial before you quit anything.':'<strong>No red flags,</strong> but most traits sit below the dashed line toppers describe.';
+radar();careers();calc();note();
+}
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){S[k]=+e.target.value;save();render(true);return}
+if(calcIds.includes(e.target.id)||e.target.id==='stop'||e.target.id==='planb'){S[e.target.id]=e.target.value;save();render(true)}});
+document.addEventListener('change',e=>{const c=e.target.dataset.c;if(c){S.ck[c]=e.target.checked;save();render(true)}else if(e.target.id==='cat'){S.cat=e.target.value;save();render(true)}});
+const tab=a=>{$('tabA').setAttribute('aria-pressed',a);$('tabB').setAttribute('aria-pressed',!a);$('qA').hidden=!a;$('qB').hidden=a};
+$('tabA').addEventListener('click',()=>tab(true));$('tabB').addEventListener('click',()=>tab(false));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sheet').textContent);$('copied').textContent='Copied. Paste it into your notes or a message to someone you trust.'}catch(e){$('copied').textContent='Copy was blocked here. Select the note and copy it by hand.'}});
+$('reset').addEventListener('click',()=>{S={...def,ck:{}};try{localStorage.removeItem(KEY)}catch(e){}for(const c of CH)$(c.k).checked=false;render(false);$('copied').textContent='Answers reset.'});
+const ro=new ResizeObserver(radar);ro.observe($('radar'));
+render(false);
+}
+</script>
+</body>
+</html>
