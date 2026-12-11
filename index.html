@@ -106,6 +106,22 @@ body.flowers .tip{border-color:#c2577a}
 .metbl th{width:11em;font-size:14px;color:var(--mute)}
 @media(max-width:600px){.metbl thead{display:none}.metbl tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.metbl th,.metbl td{width:auto;border:0;padding:3px 10px}.metbl td::before{content:attr(data-l) ": ";font-weight:700}}.metbl td{overflow-wrap:anywhere}.metbl thead th{color:var(--ink)}
 .cmp{margin:10px 0 4px}.cmp table{font-size:14px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.ph h3{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:10px}
+.ph h3 span{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+body.flowers .ph h3 span{background:#c2577a}
+.step{display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 10px;width:100%;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer;font:inherit;min-height:44px;transition:transform .15s,border-color .15s}
+.step:hover{border-color:var(--blue);transform:translateY(-1px)}
+.step i{grid-row:1/3;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);margin-top:2px}
+.step b{font:700 16px/1.3 Mukta,sans-serif}.step small{color:var(--mute);font-size:14px;line-height:1.4}
+.step[aria-pressed=true]{opacity:.65}.step[aria-pressed=true] b{text-decoration:line-through}
+.step[aria-pressed=true] i{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 3px var(--panel)}
+body.flowers .step[aria-pressed=true] i{background:#c2577a;border-color:#c2577a}
+.doors{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.doors div{flex:1 1 220px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.doors strong{display:block;font-size:16px}.doors span{font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr)}}
 .warn{border-left:4px solid var(--red);padding:8px 14px;background:color-mix(in srgb,var(--red) 8%,var(--panel));border-radius:0 8px 8px 0;margin:12px 0}
 .note{background:var(--green);border:1px solid var(--gline);border-radius:4px;padding:18px 20px 18px 56px;position:relative;background-image:repeating-linear-gradient(transparent 0 31px,var(--gline) 31px 32px);line-height:32px;white-space:pre-wrap;font-size:16px}
 .note::before{content:"";position:absolute;left:40px;top:0;bottom:0;border-left:2px solid var(--red)}
@@ -246,6 +262,7 @@ const KEY='upsc-file-v2',$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={i:-1,a:{},name:''};
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.a)S=v}catch(e){}
+{const qs=new URLSearchParams(location.search);if(qs.has('reset')){S={i:-1,a:{},name:''};try{localStorage.removeItem(KEY)}catch(e){}qs.delete('reset');history.replaceState(null,'',location.pathname+(qs.toString()?'?'+qs:''))}}
 const pn=new URLSearchParams(location.search).get('name');if(pn&&pn.trim())S.name=pn.trim().slice(0,40);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let tick=null;
@@ -418,24 +435,31 @@ burst:['You have been bright but inconsistent','Your best work comes in bursts w
 grind:['You have worked hard for average results','Your persistence is the trait toppers need most, but your methods are costing you. Switch from re-reading to testing yourself: previous-year questions, flashcards, explaining aloud. That swap alone is the most reliable gain in learning research.'],
 steady:['You have been a steady, consistent student','This is the profile most topper interviews describe: consistency over intensity, few sources, many revisions. Protect it, and add deliberate failure analysis, since steady students are often slowest to change a strategy that is not working.']};
 const sk=S.a.study===1?'cram':S.a.study===2?'burst':S.a.study===3?'grind':'steady';
-const plan=[];
-plan.push(`<strong>Months 1–3, keep your current path.</strong> Read NCERT Polity (Class 11) and Laxmikanth, the economy and geography NCERTs, and one newspaper daily. Log what you actually do, not what you planned.`);
-plan.push(`<strong>Write from week one.</strong> Three timed answers a week, rising to one a day. ${F.has('slow')||sc.write<50?'Your timed answer ran long or missed parts, so time every single answer and copy the structure of toppers\' published answer sheets.':'Get them critiqued by an answer-writing group or mentor.'}`);
-plan.push(`<strong>Take a full past Prelims paper</strong> in month 1 and again in month 3 under exam conditions. Rising scores are your first real evidence.`);
-if(sc.fail<60)plan.push(`<strong>Practise failure analysis now.</strong> After every test, write three lines: which questions cost you, why, and what you will change. This is exactly what Aditya Srivastava (AIR 1, 2023) and Anudeep Durishetty (AIR 1, 2017) credit for turning failure around.`);
-if(sc.read<55)plan.push(`<strong>Build reading appetite slowly.</strong> 30 minutes of editorials daily plus one non-fiction book a month on Indian society or economy. If after three months this still feels like a chore, treat that as an answer.`);
-if(sc.stam<55||F.has('ext'))plan.push(`<strong>Borrow structure.</strong> You have done best with someone or something holding you to it. Join a test series from the start and treat its schedule as your timetable; find a study partner who checks in daily.`);
-if(F.has('identity')||sc.solo<50)plan.push(`<strong>Keep a life outside the exam.</strong> One evening a week with friends, daily exercise, and no more than two years away from paid work. Aspirants who tied their whole identity to selection struggled most.`);
-if(F.has('nomoney')||sc.base<45)plan.push(`<strong>Do not quit for this yet.</strong> With your runway, prepare while earning. Many selectees did, including Animesh Pradhan (AIR 2, 2023) while working full-time at Indian Oil. Consider sitting your first Prelims while still employed.`);
-if(F.has('pressure'))plan.push(`<strong>Separate your wish from your family's.</strong> Before starting, write down what you would choose if nobody would be disappointed. Pressure-driven preparation is one of the patterns behind burnout.`);
-if(F.has('homeLoad'))plan.push(`<strong>Protect your hours.</strong> Agree with your family on two fixed study blocks a day that are fully yours, and share out what you can of the rest. Many women aspirants describe home duties quietly eating their study time.`);
-if(F.has('timeline'))plan.push(`<strong>Talk about timelines early, on your terms.</strong> Share your three-year plan, its checkpoints and your stopping rule with your family now, rather than mid-preparation. Retired IAS officer Shailaja Chandra advises agreeing on how home responsibilities will be shared before life changes.`);
-if(F.has('safety'))plan.push(`<strong>If you move, choose safety first.</strong> A verified women's hostel or PG close to your library or coaching, a friend in the same city, and a regular check-in with home. Online coaching and test series also make strong preparation from home very possible.`);
-if(F.has('phone'))plan.push(`<strong>Win back your phone hours.</strong> Set app timers, keep the phone in another room while studying, and move social media to one fixed slot a day. That alone can free one to two hours.`);
-if(F.has('quit1')||F.has('a1'))plan.push(`<strong>Treat year one as a trial, not the verdict.</strong> Most selectees clear on their third or fourth attempt, so a first-year miss is the norm, not a sign. Decide in advance what result in year one would tell you to continue.`);
-if(F.has('aInf'))plan.push(`<strong>Put a number on your attempts.</strong> "As many as it takes" is the pattern behind most stories of regret. Pick a number now, while you are calm.`);
-if(F.has('nogive'))plan.push(`<strong>Decide what you will give up.</strong> Three years of preparation needs space carved out of something. Choose two things now, so the choice is not made for you later.`);
-plan.push(`<strong>Set your stopping rule today</strong>, in writing: for example, two serious attempts, or no Prelims cut-off-level mock scores by month 10, then move to your Plan B.`);
+const P=[],pp=(ph,id,t,d)=>P.push({ph,id,t,d});
+pp(0,'basics','Start the basics','NCERT Polity and one newspaper a day. Log what you really do.');
+pp(0,'write','Write from week one',F.has('slow')||sc.write<50?'Three timed answers a week. Time every single one.':'Three timed answers a week, rising to one a day.');
+pp(0,'pyq','Try a past Prelims paper','Under exam conditions. Your first real data point.');
+pp(0,'stop','Write your stopping rule','For example: two serious attempts, then Plan B.');
+if(sc.stam<55||F.has('ext'))pp(0,'series','Join a test series','Let its schedule be your timetable. Find a study buddy.');
+if(F.has('pressure'))pp(0,'mine','Make it your own choice','Write what you would pick if nobody would be disappointed.');
+if(F.has('homeLoad'))pp(0,'blocks','Protect two study blocks','Agree on them with family, so they are truly yours.');
+if(F.has('timeline'))pp(0,'talk','Share your plan at home','Checkpoints and stopping rule, on your terms.');
+if(F.has('safety'))pp(0,'safe','If you move, safety first','Verified women\'s hostel, a friend nearby, regular check-ins.');
+if(F.has('phone'))pp(0,'phone','Win back phone hours','App timers, and the phone in another room while studying.');
+if(F.has('aInf'))pp(0,'num','Pick a number of attempts','Decide it now, while you are calm.');
+if(F.has('nogive'))pp(0,'give','Choose two things to set aside','So the choice is not made for you later.');
+pp(1,'pyq2','Same Prelims paper, again','Month 3. A rising score is your evidence.');
+if(sc.fail<60)pp(1,'three','Three lines after every test','What cost me, why, and what I will change.');
+if(sc.read<55)pp(1,'edit','30 minutes of editorials','Plus one non-fiction book a month.');
+pp(1,'daily','One answer a day','Short, timed, and checked by someone else.');
+pp(2,'mock','A full mock every two weeks','Watch the score line, not your mood.');
+pp(2,'audit','Sunday ME+ audit','Mark the week ++, +, ±, −. Cut the time sinkers.');
+pp(2,'decide','Decide at your checkpoint','Use your three checkpoints. Then choose, kindly and clearly.');
+if(F.has('identity')||sc.solo<50)pp(3,'life','Keep a life outside','One evening with friends, and move every day.');
+if(F.has('nomoney')||sc.base<45)pp(3,'job','Keep earning for now','Sit your first Prelims while still working.');
+if(F.has('quit1')||F.has('a1'))pp(3,'trial','Year one is a trial','Most selectees clear on attempt three or four.');
+pp(3,'sleep','Sleep seven to eight hours','The quiet secret behind memory and calm.');
+const PH=['This month','Months 2–3','Months 4–6','All the way'];S.done=S.done||{};
 const A=[];
 if(attn){A.push('ADHD does not rule you out. But no top-100 topper has publicly described preparing with ADHD, so there is no ready-made playbook: you will be building your own, and that is fine.');
 A.push(F.has('adhdT')?'Keep your psychiatrist in the loop about the study load, and test any medication routine well before exam days, never on the day.':'See a psychiatrist before you start the clock, not after a failed attempt. Treatment decisions, including medication, belong with them; medication supports structure but does not replace it.')}
@@ -499,8 +523,9 @@ ${F.has('rigid')?(RS?'<div class="warn">IAS or IPS is your heart\'s choice, and 
 </div></div>
 </div></section>
 ${A.length?`<section class="band"><div class="in"><h2>${RS?'Taking care of your mind along the way':'Your mind and wellbeing'}</h2><p class="mute">From your private answers. These change your plan, not your verdict.</p><ul class="plan">${A.map(x=>`<li>${x}</li>`).join('')}</ul></div></section>`:''}
-<section class="band ${A.length?'sub':''}"><div class="in"><h2>Your next six months</h2><ol class="plan">${plan.map(x=>`<li>${x}</li>`).join('')}</ol>
-<h3 style="margin-top:20px">Paths that may suit you better, or alongside</h3><div class="cols">${alt.map(([t,d])=>`<div class="panel"><strong>${t}</strong><p class="sm mute" style="margin:4px 0 0">${d}</p></div>`).join('')}</div></div></section>
+<section class="band ${A.length?'sub':''}"><div class="in"><h2>${RS?'Your next six months, one small step at a time':'Your next six months'}</h2><p class="mute">Tap a step when you have done it. <span id="pdone"></span></p>
+<div class="tl">${PH.map((h,k)=>`<div class="ph"><h3><span>${k+1}</span>${h}</h3>${P.filter(x=>x.ph===k).map(x=>`<button class="step" data-s="${x.id}" aria-pressed="${!!S.done[x.id]}"><i></i><b>${x.t}</b><small>${x.d}</small></button>`).join('')}</div>`).join('')}</div>
+<h3 style="margin-top:26px">${RS?'Other doors that stay open':'Other paths worth a look'}</h3><div class="doors">${alt.map(([t,d])=>`<div><strong>${t}</strong><span>${d}</span></div>`).join('')}</div></div></section>
 ${S.a.f_lean!=null||tk.length||MEQ.some(([id])=>S.a[id]&&(S.a[id].u||S.a[id].o))?`<section class="band"><div class="in"><h2>${RS?'Your two futures, side by side':'Your two ME+ futures'}</h2>
 <p>${lean==='u'?'You leaned towards the UPSC version.':lean==='o'?'You leaned towards the version on another path.':lean==='b'?'Both versions pulled you equally.':'You are still deciding between them, and that is honest.'}${tk.length?` The tasks you would love most days: ${tkTxt.join(', ')}. ${tkU.length>=3?'Most of these are a big part of an IAS officer\'s week, which is a good sign.':tkU.length?'Some of these are part of an IAS officer\'s week, though not the centre of it.':'These are not the centre of an IAS officer\'s week, which is worth noticing.'}`:''}</p>
 ${compareHTML(false)}
@@ -542,6 +567,8 @@ ${compareHTML(false)}
 <li>Mental health: https://indianmasterminds.com/feature-stories-on-bureaucrats-changemakers/ips-aryendra-kumar-anxiety-upsc-preparation-mental-health-183481/</li>
 </ul></details></div></section>`;
 $('sheet').textContent=note;
+const pd=()=>{const n=P.filter(x=>S.done[x.id]).length;$('pdone').textContent=n?`${n} of ${P.length} done.`:''};pd();
+document.querySelectorAll('.step').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.s;S.done[k]=!S.done[k];b.setAttribute('aria-pressed',!!S.done[k]);save();pd()}));
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(note);$('msg').textContent='Copied.'}catch(e){$('msg').textContent='Copy was blocked here; select the note and copy it by hand.'}});
 if($('again'))$('again').addEventListener('click',()=>swap(()=>{head();letterView(false)}));
 $('edit').addEventListener('click',()=>{S.seen=0;go(0)});
