@@ -146,7 +146,7 @@ body.flowers footer{background:color-mix(in srgb,var(--buff) 80%,transparent)}
 <div id="bloom" aria-hidden="true"></div>
 <header class="band top" style="padding-bottom:0"><div class="in">
 <h1 id="hello">Get to know yourself better</h1>
-<p class="mute" id="sub" style="margin-top:10px">A calm space to understand how you learn, what moves you, and what UPSC truly asks of a person, so the decision becomes clear and fully yours. Nothing here is a test, and everything stays private in your browser.</p>
+<p class="mute" id="sub" style="margin-top:10px">A calm space to understand how you learn, what moves you, and what UPSC truly asks of a person, so the decision becomes clear and fully yours.</p>
 <div class="tabs" id="tabs"></div>
 </div></header>
 <div class="prog"><i id="bar" style="width:0"></i></div>
@@ -201,7 +201,7 @@ let tick=null;
 function head(){flowers();
 const nm=S.name.trim();$('hello').textContent=nm?`Get to know yourself better, ${nm}`:'Get to know yourself better';
 const cur=S.i>=0&&S.i<Q.length?Q[S.i].s:-1;
-const RSh=nm.toLowerCase()==='reshma';$('sub').textContent=RSh?'You can achieve whatever you set your heart on. Take a quiet moment here to understand yourself a little better: how you learn, what moves you, and what UPSC truly asks of a person. Then the decision becomes clear, and fully yours. Nothing here is a test, and everything stays private in your browser.':'A calm space to understand how you learn, what moves you, and what UPSC truly asks of a person, so the decision becomes clear and fully yours. Nothing here is a test, and everything stays private in your browser.';
+const RSh=nm.toLowerCase()==='reshma';$('sub').textContent=RSh?'You can achieve whatever you set your heart on. Take a quiet moment here to understand yourself a little better: how you learn, what moves you, and what UPSC truly asks of a person. Then the decision becomes clear, and fully yours.':'A calm space to understand how you learn, what moves you, and what UPSC truly asks of a person, so the decision becomes clear and fully yours.';
 $('sub').hidden=S.i>=0;
 $('tabs').innerHTML=SEC.map((t,k)=>`<span class="${k===cur?'on':S.i>=Q.length||k<cur?'done':''}">${t}</span>`).join('');
 $('bar').style.width=(S.i<0?0:Math.min(100,S.i/Q.length*100))+'%';
