@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A guided quiz that asks one question at a time to tell someone whether they are suited to prepare for India's UPSC Civil Services Exam. It covers the kind of student you were, reading, how you handle failure, a timed answer-writing task, motivation, life setup and attention or ADHD, then gives a verdict, effort estimate, personal plan and lessons from toppers. Styled as a khaki government file with a green notesheet; a career-fit test and readiness report.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@500;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday but honest: a serious personal decision, asked kindly
    IDEA the khaki government file: section tabs, buff cover, red tape, a green notesheet for the verdict
@@ -94,12 +94,53 @@ footer{background:var(--buff);font-size:14px;color:var(--mute)}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.4em}.note{padding-left:40px}.note::before{left:26px}.nav .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+body.flowers .stamp{border-color:#c2577a;color:#c2577a;border-radius:999px;padding:8px 22px;transform:rotate(-2deg)}
+body.flowers .figs div.r{border-color:#c2577a}
+body.flowers .bar .t i.lo{background:#e7a6bd}
+body.flowers .warn{border-color:#c2577a;background:color-mix(in srgb,#f6c6d4 22%,var(--panel))}
+.letter{position:relative;max-width:760px;margin:0 auto;background:light-dark(#fffaf3,#231d1a);border:1px solid light-dark(#efd8c8,#4a3a33);border-radius:18px;padding:clamp(40px,6vw,72px) clamp(24px,6vw,72px);box-shadow:0 18px 40px -24px rgba(120,60,80,.35)}
+.letter .bq{position:absolute;width:clamp(110px,18vw,170px);height:auto;pointer-events:none}
+.letter .bq.a{top:-34px;left:-26px}.letter .bq.b{bottom:-30px;right:-22px;transform:rotate(180deg)}
+.letter h2{font:700 clamp(34px,5vw,48px)/1.1 Kalam,cursive;color:#c2577a;letter-spacing:0;margin-bottom:18px}
+.letter p{font-size:18px;line-height:1.75;max-width:none}
+.letter .big{font:700 clamp(22px,3vw,28px)/1.45 Kalam,cursive;color:var(--ink);margin:0;padding:18px 0;text-align:center}
+.letter .big+.big{border-top:1px dashed light-dark(#e3bfcc,#5a4048)}
+.letter .sig{font:400 24px/1.3 Kalam,cursive;color:#c2577a;text-align:right;margin-top:26px}
+.letter{animation:rise .9s ease-out both}
+#app.enter{animation:enter .45s ease-out both}
+#app.leave{opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.lmode header,body.lmode .prog,body.lmode footer{display:none}
+.lscreen{min-height:100svh;display:grid;align-content:center;gap:28px;padding:56px max(5vw,20px)}
+.lscreen .letter{width:100%}
+.lscreen .letter h2{animation:rise .8s .2s ease-out both}
+.lscreen .letter .big{animation:rise .9s ease-out both}
+.lscreen .letter .big:nth-of-type(1){animation-delay:.7s}.lscreen .letter .big:nth-of-type(2){animation-delay:1.5s}.lscreen .letter .big:nth-of-type(3){animation-delay:2.3s}
+.lscreen .letter .sig{animation:rise .9s 3s ease-out both}
+.lscreen .bq{animation:bloomin 1.2s .3s cubic-bezier(.2,.8,.3,1.2) both}
+.lscreen .bq.b{animation-name:bloomin2;animation-delay:2.6s}
+.lnext{text-align:center;animation:rise .8s 3.5s ease-out both}
+@keyframes bloomin{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
+@keyframes bloomin2{from{opacity:0;transform:rotate(160deg) scale(.4)}to{opacity:1;transform:rotate(180deg)}}
+.lnk{font:inherit;color:#c2577a;background:none;border:0;padding:8px 0;min-height:44px;text-decoration:underline;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.letter,.lscreen *,.lnext,#app.enter{animation:none!important}#app.leave{transition:none}}
+@media(max-width:600px){.letter .bq.a{left:-10px;top:-28px}.letter .bq.b{right:-8px}.lscreen{padding:44px 18px}.stamp{font-size:20px}body.flowers .stamp{border-radius:14px}.letter{padding:44px 22px}.letter .big{font-size:21px;padding:14px 0}}
+#bloom{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .8s}
+#bloom svg{width:100%;height:100%;display:block}
+body.flowers #bloom{opacity:1}
+header,main,footer,.prog{position:relative;z-index:1}
+body.flowers .top{background:color-mix(in srgb,var(--buff) 78%,transparent)}
+body.flowers .sub{background:color-mix(in srgb,var(--buff) 70%,transparent)}
+body.flowers footer{background:color-mix(in srgb,var(--buff) 80%,transparent)}
+@media(prefers-reduced-motion:reduce){#bloom{transition:none}}
 </style>
 </head>
 <body>
+<div id="bloom" aria-hidden="true"></div>
 <header class="band top" style="padding-bottom:0"><div class="in">
 <h1 id="hello">Are you suited to prepare for UPSC?</h1>
-<p class="mute" style="margin-top:10px">About 26 questions, 15 minutes, including one timed writing task. Your answers stay in this browser and are never sent anywhere.</p>
+<p class="mute" id="sub" style="margin-top:10px">About 26 questions, 15 minutes, including one timed writing task. Your answers stay in this browser and are never sent anywhere.</p>
 <div class="tabs" id="tabs"></div>
 </div></header>
 <div class="prog"><i id="bar" style="width:0"></i></div>
@@ -111,7 +152,7 @@ const SEC=['You as a student','Reading','Failure','Writing','Why UPSC','Life set
 const D={
 learn:{n:'Learning method',g:0,b:'6–12 months to rewire',why:'How you have actually studied, and whether it holds a 3-year syllabus'},
 stam:{n:'Self-driven stamina',g:0,b:'1–2 years of proof',why:'Effort sustained with no teacher, deadline or boss checking'},
-fail:{n:'Failure to diagnosis',g:0,b:'Slow: a habit of mind',why:'Every recent AIR 1 failed first; they analysed instead of blaming'},
+fail:{n:'Learning from failure',g:0,b:'Slow: a habit of mind',why:'Every recent AIR 1 failed first; they analysed instead of blaming'},
 read:{n:'Reading appetite',g:0,b:'6–12 months',why:'Choosing dense non-fiction and news without being made to'},
 why:{n:'Reason for UPSC',g:0,b:'Not built, discovered',why:'Service-driven aspirants cope better with the job and with failure'},
 solo:{n:'Uncertainty and solitude',g:0,b:'Slow: temperament',why:'Years of quiet work with no guaranteed result'},
@@ -152,15 +193,29 @@ try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.a)S=v}catch(e)
 const pn=new URLSearchParams(location.search).get('name');if(pn&&!S.name)S.name=pn.slice(0,40);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let tick=null;
-function head(){
-const nm=S.name.trim();$('hello').textContent=nm?`${nm}, are you suited to prepare for UPSC?`:'Are you suited to prepare for UPSC?';
+function head(){flowers();
+const nm=S.name.trim();$('hello').textContent=nm.toLowerCase()==='reshma'?`${nm}, let's map your path to UPSC`:nm?`${nm}, are you suited to prepare for UPSC?`:'Are you suited to prepare for UPSC?';
 const cur=S.i>=0&&S.i<Q.length?Q[S.i].s:-1;
+const RSh=nm.toLowerCase()==='reshma';$('sub').textContent=RSh?'This is not a test, and nothing here can grade you. You can achieve anything you set your heart on. UPSC is also one of the hardest exams anywhere: roughly 1 in 560 who sit Prelims are selected, usually on the third or fourth attempt. This is a quiet companion to help you see it clearly, so whatever you choose, the choice is informed and fully yours. Everything you share stays private, in this browser.':'About 26 questions, 15 minutes, including one timed writing task. Your answers stay in this browser and are never sent anywhere.';
+$('sub').hidden=S.i>=0;
 $('tabs').innerHTML=SEC.map((t,k)=>`<span class="${k===cur?'on':S.i>=Q.length||k<cur?'done':''}">${t}</span>`).join('');
 $('bar').style.width=(S.i<0?0:Math.min(100,S.i/Q.length*100))+'%';
 }
-function go(i){clearInterval(tick);tick=null;S.i=i;save();render();window.scrollTo({top:0})}
+function swap(fn){const a=$('app');a.classList.add('leave');setTimeout(()=>{fn();window.scrollTo({top:0});a.classList.remove('leave');a.classList.remove('enter');void a.offsetWidth;a.classList.add('enter')},matchMedia('(prefers-reduced-motion: reduce)').matches?0:220)}
+function go(i){clearInterval(tick);tick=null;S.i=i;save();swap(render)}
 function answered(q){const v=S.a[q.id];if(q.t==='multi')return Array.isArray(v);if(q.t==='write')return v&&v.done;if(q.t==='age')return v&&v.age>=17&&v.age<=50;return v!=null}
 function intro(){
+if(S.name.trim().toLowerCase()==='reshma'){$('app').innerHTML=`<section class="band"><div class="card">
+<h2>Let's think it through together</h2>
+<p>We will walk through a few things side by side: the kind of learner you have always been, what you genuinely enjoy reading about, how you bounce back from setbacks, and what life during UPSC preparation really looks like. There is one small writing exercise, just so you can feel what the exam asks for.</p>
+<p>There are no right or wrong answers here. The more honestly you answer, the more useful the picture at the end. You will see where you are starting from, what the journey would ask of you, and other paths that might call to you, so you can decide with your eyes open.</p>
+<p class="mute sm">Takes about 15 minutes. You can stop anytime and come back; your place is saved.</p>
+<label class="f" for="nm">Your name</label>
+<input type="text" id="nm" maxlength="40" autocomplete="given-name" value="${esc(S.name)}">
+<div class="nav"><span></span><button class="btn pri" id="start">${Object.keys(S.a).length?'Continue where we left off':'Let\'s begin'}</button></div>
+</div></section>`;
+$('nm').addEventListener('input',e=>{S.name=e.target.value;save();head();if(e.target.value.trim().toLowerCase()!=='reshma')intro()});
+$('start').addEventListener('click',()=>{const n=Q.findIndex(q=>!answered(q));go(n<0?Q.length:n)});return}
 $('app').innerHTML=`<section class="band"><div class="card">
 <h2>Before we start</h2>
 <p>Most quizzes ask you to rate yourself 1 to 5. This one asks what you have actually done, because UPSC toppers and failed aspirants agree on one thing: the traits that matter most existed before preparation started, and some take years to build.</p>
@@ -196,7 +251,7 @@ body=`<h2>Your age and category</h2><p class="mute">Used only to count the attem
 }else{
 body=`${q.priv?'<div class="private sm">Optional and private. Answers here change your plan, not your verdict. This is not a diagnosis.</div>':''}<h2>${q.q}</h2><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}" aria-pressed="${v===k}"><b>${'ABCDE'[k]}</b><span>${o[0]}</span></button>`).join('')}</div>`;
 }
-$('app').innerHTML=`<section class="band"><div class="card"><div class="qn">${SEC[q.s]} · question ${S.i+1} of ${Q.length}</div>${body}
+$('app').innerHTML=`<section class="band"><div class="card"><div class="qn">${SEC[q.s]} · ${S.name.trim().toLowerCase()==='reshma'?'step':'question'} ${S.i+1} of ${Q.length}</div>${body}
 <div class="nav"><button class="btn" id="back">Back</button><span style="display:flex;gap:10px">${q.priv||q.t==='write'?'<button class="btn" id="skip">Skip</button>':''}<button class="btn pri" id="next" ${answered(q)?'':'disabled'}>${S.i===Q.length-1?'See my result':'Next'}</button></span></div></div></section>`;
 const nx=$('next'),ok=()=>{nx.disabled=!answered(q);save()};
 $('back').addEventListener('click',()=>go(S.i-1));
@@ -230,6 +285,20 @@ const sc={};for(const k in D)sc[k]=max[k]?Math.round(sum[k]/max[k]*100):50;
 return{sc,F};
 }
 function attempts(){const a=S.a.age;if(!a||!a.age)return null;const L={gen:[32,6],obc:[35,9],sc:[37,99],pwd:[42,9]}[a.cat||'gen'];const left=Math.max(0,L[0]-a.age+1);return{max:Math.min(L[1],left),upper:L[0],age:a.age}}
+function bq(c){let r=c==='a'?11:29;const rnd=()=>(r=r*16807%2147483647)/2147483647;const P=['#f6c6d4','#e9d3f5','#fbd9bd','#fbeeb0','#f8cfe6'];let g='';
+for(let i=0;i<4;i++){const a=-0.2+i*0.42,x=20+Math.cos(a)*60,y=20+Math.sin(a)*60;g+=`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="16" ry="6" fill="#bfdcae" transform="rotate(${(a*57+30).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`}
+[[34,30,20],[78,22,14],[24,74,15],[66,60,11],[110,34,9],[30,112,9],[96,78,8]].forEach(([x,y,z],i)=>{g+=`<g transform="translate(${x} ${y}) rotate(${(rnd()*70).toFixed(0)})">`;for(let k=0;k<5;k++)g+=`<ellipse cy="${-z*.45}" rx="${z*.3}" ry="${z*.46}" fill="${P[i%5]}" transform="rotate(${k*72})"/>`;g+=`<circle r="${z*.22}" fill="#fff3c4"/><circle r="${z*.1}" fill="#f2c46d"/></g>`});
+return `<svg class="bq ${c}" viewBox="0 0 140 140" aria-hidden="true">${g}</svg>`}
+function letterHTML(){return `<div class="letter">${bq('a')}${bq('b')}
+<h2>For Reshma,</h2>
+<p class="big">You can achieve anything you truly want. With proper preparation and planning, you are capable of all of it.</p>
+<p class="big">You are a very strong person, and whatever you set your heart on, you can make it happen.</p>
+<p class="big">Always cheering you on, every step of the way.</p>
+<p class="sig">With complete belief in you</p>
+</div>`}
+function letterView(fromQuiz){document.body.classList.add('lmode');
+$('app').innerHTML=`<section class="lscreen">${letterHTML()}<div class="lnext"><button class="btn pri" id="bk">${fromQuiz?'See what we found together':'Back to my result'}</button></div></section>`;
+$('bk').addEventListener('click',()=>{S.seen=1;save();if(location.hash==='#letter')history.replaceState(null,'',location.pathname+location.search);swap(render)})}
 function result(){
 const{sc,F}=score(),nm=S.name.trim()||'You',you=S.name.trim()?S.name.trim():'you';
 const core=['learn','stam','fail','read','why','solo'];
@@ -241,13 +310,19 @@ if(sc.why<40){v='Re-check your reason first';vtxt='Your answers point to status,
 else if(overall>=70&&!weakCore.length){v='Strong starting point';vtxt='The traits that are hardest to build are already in place. Your risk now is method and patience, not suitability. Most selectees still need three or four attempts.'}
 else if(overall>=52&&weakCore.length<=2){v='Suited, with conditions';vtxt='You have a real base, and a few slow-to-build gaps that need work before the clock starts. Treat the first months as a trial with clear checkpoints, not a commitment.'}
 else{v='Build the foundation first';vtxt='Several of the traits that predict who lasts are not yet in place. They can be built, but that takes months of deliberate work. Spend six months on the plan below while keeping your current path, then take this again.'}
+const RS=S.name.trim().toLowerCase()==='reshma';
+if(RS){const gl=Object.keys(D).filter(k=>sc[k]<55).map(k=>D[k].n.toLowerCase()),gs=gl.length?gl.slice(0,-1).join(', ')+(gl.length>1?' and ':'')+gl[gl.length-1]:'';
+const soft={'Re-check your reason first':['Let\'s find your real why','Here is the honest part: your answers suggest the pull right now is more about security or what others expect than the daily work itself. That is human, but it matters, because aspirants driven by the work cope far better with years of preparation and with the job itself. When the reason is truly yours, the energy follows. The paths below may suit you just as well.'],
+'Strong starting point':['You are ready to begin','The qualities that take longest to grow are already part of you. The honest part: even strong candidates usually need three or four attempts, so method, patience and a clear stopping rule will decide the rest.'],
+'Suited, with conditions':['Ready, with a few things to shape',`You have a real base to build on. The honest part: ${gs||'a few habits'} still need shaping before the exam clock starts, and most people who clear UPSC need three or four attempts. Every one of these can be learned, so treat the first months as your warm-up.`],
+'Build the foundation first':['Your first chapter: build the base',`Here is the honest picture: ${gs||'several habits'} ${gl.length===1?'is':'are'} not yet where ${gl.length===1?'it usually is':'they usually are'} for people who clear this exam, and UPSC tests ${gl.length===1?'it':'them'} hard. That is a starting point, not a ceiling. Each can be built, and six focused months on the plan below will show you clearly how far you have come.`]};[v,vtxt]=soft[v]}
 const BM={learn:8,stam:9,fail:6,read:8,why:0,solo:4,write:5,base:0};
 const found=Math.round(Object.keys(BM).reduce((a,k)=>a+Math.max(0,70-sc[k])/70*BM[k],0)*.55);
 const attn=F.has('adhdT')||F.has('adhd')||F.has('adhdS');
 const attnPattern=F.has('burstF')||F.has('scatter')||F.has('start')||F.has('burst');
 const work=F.has('work')||F.has('part');
 const hours=work?'3–4 focused hours on weekdays, 8–10 at weekends':attn||attnPattern?'4–6 focused hours in short sprints':'7–9 focused hours, six days a week';
-const effort=overall>=70?'Steady':overall>=55?'Heavy':'Very heavy';
+const effort=RS?(overall>=70?'Steady':overall>=55?'Focused':'Committed'):overall>=70?'Steady':overall>=55?'Heavy':'Very heavy';
 const at=attempts();
 const bar=k=>`<div class="bar"><span><strong>${D[k].n}</strong></span><div class="t"><i class="${sc[k]<45?'lo':''}" style="width:${Math.max(3,sc[k])}%"></i><u></u></div><span class="v">${sc[k]}</span><small>${D[k].why}. Builds in: ${D[k].b}.</small></div>`;
 const st={cram:['You have been a last-minute studier','Cramming works when the syllabus fits in two weeks. UPSC\'s takes years and is tested a year after you study it, so the first change is to revise on a schedule (day 1, day 7, day 30) and take a test every week, so the exam pressure you need arrives every Sunday instead of once a year.'],
@@ -301,13 +376,13 @@ Stopping rule: ______________________
 Plan B: ${alt[0][0]}`;
 $('app').innerHTML=`
 <section class="band"><div class="in">
-<p class="mute" style="margin:0">${esc(nm)}'s result</p>
+<p class="mute" style="margin:0">${RS?'What we found together<br><button class="lnk" id="again">Read your letter again</button>':esc(nm)+'\'s result'}</p>
 <div class="stamp">${v}</div>
 <p style="font-size:19px">${vtxt}</p>
-<div class="figs"><div><b>${overall}<small style="font-size:18px">/100</small></b><span>overall fit</span></div><div class="r"><b>${found} months</b><span>of foundation work before the exam clock starts</span></div><div><b>${effort}</b><span>effort compared with a typical selectee</span></div><div><b>${at?(at.max>=99?'No limit':at.max):'—'}</b><span>attempts your age and category allow${at?` (to age ${at.upper})`:''}</span></div></div>
+<div class="figs"><div><b>${overall}<small style="font-size:18px">/100</small></b><span>${RS?'where you are starting from':'overall fit'}</span></div><div class="r"><b>${found} months</b><span>of foundation work before the exam clock starts</span></div><div><b>${effort}</b><span>${RS?'the commitment this path asks of you':'effort compared with a typical selectee'}</span></div><div><b>${at?(at.max>=99?'No limit':at.max):'—'}</b><span>attempts your age and category allow${at?` (to age ${at.upper})`:''}</span></div></div>
 </div></section>
 <section class="band sub"><div class="in grid">
-<div class="panel"><h2>Your profile</h2><p class="mute sm">The dashed line at 70 is roughly where topper interviews place these traits. Red bars are below 45.</p>
+<div class="panel"><h2>Your profile</h2><p class="mute sm">The dashed line at 70 is roughly where topper interviews place these traits. ${RS?'Pink bars are places to grow, not weaknesses.':'Red bars are below 45.'}</p>
 <div class="grp">Hard to build: who you already are</div>${core.map(bar).join('')}
 <div class="grp">Trainable or circumstantial</div>${['write','base'].map(bar).join('')}</div>
 <div style="position:sticky;top:16px"><div class="panel"><h3>${st[sk][0]}</h3><p>${st[sk][1]}</p>
@@ -349,10 +424,25 @@ ${A.length?`<section class="band"><div class="in"><h2>Making it work with your a
 </ul></details></div></section>`;
 $('sheet').textContent=note;
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(note);$('msg').textContent='Copied.'}catch(e){$('msg').textContent='Copy was blocked here; select the note and copy it by hand.'}});
-$('edit').addEventListener('click',()=>go(0));
-$('reset').addEventListener('click',()=>{S={i:-1,a:{},name:S.name};save();go(-1)});
+if($('again'))$('again').addEventListener('click',()=>swap(()=>{head();letterView(false)}));
+$('edit').addEventListener('click',()=>{S.seen=0;go(0)});
+$('reset').addEventListener('click',()=>{S={i:-1,a:{},name:S.name,seen:0};save();go(-1)});
 }
-function render(){head();if(S.i<0)intro();else if(S.i>=Q.length)result();else question()}
+function render(){document.body.classList.remove('lmode');head();const rs=S.name.trim().toLowerCase()==='reshma';
+if(rs&&location.hash==='#letter')letterView(false);else if(rs&&S.i>=Q.length&&!S.seen)letterView(true);else if(S.i<0)intro();else if(S.i>=Q.length)result();else question()}
+function bloom(){
+const el=document.getElementById('bloom'),W=innerWidth,H=innerHeight;let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+const C=['#f6c6d4','#e9d3f5','#fbd9bd','#fbeeb0','#cfe6f7','#f8cfe6'],dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+const fl=(x,y,sz,c,stem)=>{let g=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rnd()*60-30).toFixed(0)})">`;
+if(stem){g+=`<path d="M0 ${sz*.4} q${sz*.15} ${stem/2} 0 ${stem}" stroke="#a9cf9b" stroke-width="1.6" fill="none"/><ellipse cx="${sz*.35}" cy="${sz*.4+stem*.55}" rx="${sz*.32}" ry="${sz*.13}" fill="#bfdcae" transform="rotate(-30 ${sz*.35} ${sz*.4+stem*.55})"/>`}
+for(let k=0;k<5;k++)g+=`<ellipse cx="0" cy="${-sz*.42}" rx="${sz*.27}" ry="${sz*.42}" fill="${c}" transform="rotate(${k*72})"/>`;
+return g+`<circle r="${sz*.2}" fill="#fff3c4"/><circle r="${sz*.09}" fill="#f2c46d"/></g>`};
+let g='';const n=Math.round(W*H/14000);
+for(let i=0;i<n;i++)g+=fl(rnd()*W,rnd()*H*.82,7+rnd()*7,C[i%C.length],0);
+const m=Math.round(W/22);for(let i=0;i<m;i++){const sz=9+rnd()*8,st=10+rnd()*22;g+=fl(i*W/m+rnd()*14,H-st-sz*.4-2,sz,C[(i*3)%C.length],st)}
+el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="opacity:${dark?.35:.85}">${g}</svg>`}
+function flowers(){document.body.classList.toggle('flowers',S.name.trim().toLowerCase()==='reshma')}
+addEventListener('hashchange',render);bloom();const bro=new ResizeObserver(bloom);bro.observe(document.documentElement);
 render();
 }
 </script>
