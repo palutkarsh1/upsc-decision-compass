@@ -443,10 +443,10 @@ let g=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="${ste
 if(stem){g+=`<path d="M0 ${sz*.4} q${sz*.15} ${stem/2} 0 ${stem}" stroke="#8cc47c" stroke-width="1.7" fill="none"/><ellipse cx="${sz*.35}" cy="${sz*.4+stem*.55}" rx="${sz*.32}" ry="${sz*.13}" fill="#a8d694" transform="rotate(-30 ${sz*.35} ${sz*.4+stem*.55})"/>`}
 for(let k=0;k<5;k++)g+=`<ellipse cx="0" cy="${-sz*.42}" rx="${sz*.27}" ry="${sz*.42}" fill="${c}" transform="rotate(${k*72})"/>`;
 return g+`<circle r="${sz*.2}" fill="#fff3c4"/><circle r="${sz*.09}" fill="#f2b84d"/></g></g></g>`};
-let g='';const n=Math.round(W*H/13000);
+let g=`<g opacity="${dark?.38:.42}">`;const n=Math.round(W*H/13000);
 for(let i=0;i<n;i++)g+=fl(rnd()*W,rnd()*H*.82,7+rnd()*8,C[i%C.length],0);
-const m=Math.round(W/22);for(let i=0;i<m;i++){const sz=9+rnd()*9,st=10+rnd()*24;g+=fl(i*W/m+rnd()*14,H-st-sz*.4-2,sz,C[(i*3)%C.length],st)}
-el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="opacity:${dark?.72:.9}">${g}</svg>`}
+g+=`</g><g opacity="${dark?.72:.9}">`;const m=Math.round(W/22);for(let i=0;i<m;i++){const sz=9+rnd()*9,st=10+rnd()*24;g+=fl(i*W/m+rnd()*14,H-st-sz*.4-2,sz,C[(i*3)%C.length],st)}
+el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</g></svg>`}
 function flowers(){document.body.classList.toggle('flowers',S.name.trim().toLowerCase()==='reshma')}
 addEventListener('hashchange',render);bloom();let bW=innerWidth,bH=innerHeight,bT;addEventListener('resize',()=>{clearTimeout(bT);bT=setTimeout(()=>{if(Math.abs(innerWidth-bW)>40||Math.abs(innerHeight-bH)>120){bW=innerWidth;bH=innerHeight;bloom()}},250)});
 render();
